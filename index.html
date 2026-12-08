@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>File Organiser: work here, personal there. Never search your Downloads again.</title>
-<meta name="description" content="File Organiser keeps work and personal downloads apart on your Mac, sorting each file by the Chrome profile that saved it, so you never search through the other half. It can't reach the internet, and every move can be undone. macOS 15 or later, Apple silicon.">
+<title>Dio: work here, personal there. Never search your Downloads again.</title>
+<meta name="description" content="Dio keeps work and personal downloads apart on your Mac, sorting each file by the Chrome profile that saved it, so you never search through the other half. It can't reach the internet, and every move can be undone. macOS 15 or later, Apple silicon.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Change these four addresses when the site gets its own domain. -->
-<link rel="canonical" href="https://kunalr01.github.io/file-organiser-site/">
-<meta property="og:url" content="https://kunalr01.github.io/file-organiser-site/">
-<meta property="og:image" content="https://kunalr01.github.io/file-organiser-site/share.png">
-<meta name="twitter:image" content="https://kunalr01.github.io/file-organiser-site/share.png">
+<link rel="canonical" href="https://getdio.app/">
+<meta property="og:url" content="https://getdio.app/">
+<meta property="og:image" content="https://getdio.app/share.png">
+<meta name="twitter:image" content="https://getdio.app/share.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="File Organiser: downloads that sort themselves">
+<meta property="og:title" content="Dio: downloads that sort themselves">
 <meta property="og:description" content="Keeps work and personal downloads apart on your Mac. Can't reach the internet, and every move can be undone.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -301,7 +301,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- Analytics: uncomment once the page is on its own domain. Plausible is cookieless, so no consent banner is needed.
-<script defer data-domain="YOUR-DOMAIN" src="https://plausible.io/js/script.js"></script> -->
+<script defer data-domain="getdio.app" src="https://plausible.io/js/script.js"></script> -->
 <script>
 /* Page events (demo used, search used, CTA and checkout clicks, pricing seen) for Plausible once it's switched on above. */
 (() => {
@@ -322,9 +322,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="File Organiser home">
+    <a class="logo" href="#top" aria-label="Dio home">
       <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="9" width="17" height="15" rx="4" fill="#9B51E0" transform="rotate(-10 11 16)"/><rect x="10" y="7" width="17" height="15" rx="4" fill="#12A57A" transform="rotate(8 18 14)"/><rect x="6" y="10" width="18" height="16" rx="4" fill="#2F6BFF"/></svg>
-      File Organiser
+      Dio
     </a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#apart">Chrome profiles</a>
@@ -339,12 +339,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero" aria-label="File Organiser">
+  <section class="hero" aria-label="Dio">
     <div class="wrap">
       <div>
         <p class="eyebrow">Early Access is open</p>
         <h1 id="hero-h">Downloads that sort themselves. <span>Work and personal never mix, so you never search again.</span></h1>
-        <p class="lede">File Organiser moves each new download into the right folder. It sees which Chrome profile you downloaded it in, so work files go to work folders and personal files go to personal ones. It can't connect to the internet, and you can check that yourself.</p>
+        <p class="lede">Dio moves each new download into the right folder. It sees which Chrome profile you downloaded it in, so work files go to work folders and personal files go to personal ones. It can't connect to the internet, and you can check that yourself.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#pricing" data-cta="hero">Get Early Access <span class="price">$10 once</span></a>
           <a class="btn btn-ghost" href="#apart">See how it sorts</a>
@@ -394,7 +394,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="reveal">
         <p class="kicker">Sorted by Chrome profile</p>
         <h2 id="apart-h">Every Chrome profile gets its own folder.</h2>
-        <p class="sub">Many people use a separate Chrome profile for work, for home and for each client. File Organiser sees which profile you downloaded each file in and puts it in that profile's folder, sorted by type inside. Work and personal never mix, and neither do clients.</p>
+        <p class="sub">Many people use a separate Chrome profile for work, for home and for each client. Dio sees which profile you downloaded each file in and puts it in that profile's folder, sorted by type inside. Work and personal never mix, and neither do clients.</p>
         <ul class="ticks">
           <li><svg><use href="#tick"/></svg><span><b>Set up in one step.</b> If a profile is named after a website, like acme.com, it suggests a folder for it. Name the others yourself, or let them sort by type.</span></li>
           <li><svg><use href="#tick"/></svg><span><b>Looks at very little.</b> Only which profile each file came from, and the profiles' names. You give it access once, and it can look but never change anything in Chrome.</span></li>
@@ -541,7 +541,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         </div>
         <div class="term reveal">
           <div class="term-bar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>Terminal<button class="copy" type="button" id="copy">Copy command</button></div>
-<pre><span class="p">$</span> <span id="cmd">codesign -d --entitlements - "/Applications/File Organiser.app"</span>
+<pre><span class="p">$</span> <span id="cmd">codesign -d --entitlements - "/Applications/Dio.app"</span>
 
 <span class="k">com.apple.security.app-sandbox</span>                     <span class="v">true</span>
 <span class="k">com.apple.security.files.user-selected.read-write</span>  <span class="v">true</span>
@@ -570,7 +570,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="plan best reveal">
         <div class="plan-top">
           <div>
-            <h3>File Organiser</h3><span class="when">Early Access · Macs with M1 or newer</span>
+            <h3>Dio</h3><span class="when">Early Access · Macs with M1 or newer</span>
             <div class="amount">$10 <small>once</small></div>
           </div>
           <div class="plan-cta">
@@ -597,7 +597,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="faq">
         <details><summary>What if it puts a file somewhere I don't want?</summary><p>Undo it in one click, or press ⌥⌘Z. Then change the rule, or switch to Ask Me First so that kind of file waits for you. With Ask Me First, nothing moves until you click Tidy Up.</p></details>
         <details><summary>Can it delete my files?</summary><p>No. It only moves, renames and tags files. It never replaces a file: if a name is taken, the new one gets “(2)” added. Exact duplicates are pointed out and left where they are.</p></details>
-        <details><summary>How do I know it really can't use the internet?</summary><p>Paste <code>codesign -d --entitlements - "/Applications/File Organiser.app"</code> into Terminal. You'll see everything the app is allowed to do, and internet access isn't on the list. Without it, macOS won't let the app go online. You can also watch it with Little Snitch, LuLu or Activity Monitor.</p></details>
+        <details><summary>How do I know it really can't use the internet?</summary><p>Paste <code>codesign -d --entitlements - "/Applications/Dio.app"</code> into Terminal. You'll see everything the app is allowed to do, and internet access isn't on the list. Without it, macOS won't let the app go online. You can also watch it with Little Snitch, LuLu or Activity Monitor.</p></details>
         <details><summary>Does it read my Chrome history?</summary><p>Only if you turn on Chrome profile folders, and then only two things: which profile each file was downloaded in, and the profiles' names. It can look but never change anything in Chrome, and you can take its access back any time. You can skip this step entirely.</p></details>
         <details><summary>What about files I download in Safari?</summary><p>They're sorted by what they are and which website they came from, so a statement from a bank site it knows still goes to Finance. Profile folders need Chrome, so downloads from Safari or Mail aren't split into work and personal.</p></details>
         <details><summary>Does it work on my Mac?</summary><p>It needs a Mac with an M1 chip or newer, on macOS 15 (Sequoia) or later. To check, open the Apple menu and choose About This Mac: next to Chip it should say M1, M2, M3 or newer. It doesn't run on Intel Macs.</p></details>
@@ -620,7 +620,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <span>File Organiser · For Macs with M1 or newer, on macOS 15 or later</span>
+    <span>Dio · For Macs with M1 or newer, on macOS 15 or later</span>
     <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav>
   </div>
 </footer>
