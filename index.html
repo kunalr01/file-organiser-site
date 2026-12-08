@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>File Organiser: work here, personal there. Never search your Downloads again.</title>
 <meta name="description" content="File Organiser keeps work and personal downloads apart on your Mac, sorting each file by the Chrome profile that saved it, so you never search through the other half. It can't reach the internet, and every move can be undone. macOS 15 or later, Apple silicon.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Change these four addresses when the site gets its own domain. -->
+<link rel="canonical" href="https://kunalr01.github.io/file-organiser-site/">
+<meta property="og:url" content="https://kunalr01.github.io/file-organiser-site/">
+<meta property="og:image" content="https://kunalr01.github.io/file-organiser-site/share.png">
+<meta name="twitter:image" content="https://kunalr01.github.io/file-organiser-site/share.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="File Organiser: downloads that sort themselves">
+<meta property="og:description" content="Keeps work and personal downloads apart on your Mac. Can't reach the internet, and every move can be undone.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -475,18 +485,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="reveal">
         <p class="kicker">For invoices, statements and contracts</p>
         <h2 id="name-h">File names you can actually find.</h2>
-        <p class="sub">Bank and bill PDFs arrive with names like <code style="font:400 16px var(--mono)">statement_83721</code>. Rules rename them to something clear, like the bank and the date, and can add a coloured Finder tag too.</p>
+        <p class="sub">Bills and scans arrive with names like <code style="font:400 16px var(--mono)">scan_0042</code>. Turn on document reading for a folder, and the app names them by date, company and type. It reads them on your Mac and saves none of the text.</p>
         <ul class="ticks">
-          <li><svg><use href="#tick"/></svg><span><b>Knows where files came from.</b> A statement from your bank's website goes to Finance, not Documents.</span></li>
+          <li><svg><use href="#tick"/></svg><span><b>Knows where files came from.</b> A PDF from a bank site it knows, such as HDFC or PayPal, goes to Finance, not Documents.</span></li>
           <li><svg><use href="#tick"/></svg><span><b>Undo removes tags too.</b> Only the ones a rule added. Your own tags stay.</span></li>
           <li><svg><use href="#tick"/></svg><span><b>Leaves files you're using alone.</b> A file you just saved stays put for an hour, so it's still there to drag into Slack.</span></li>
         </ul>
       </div>
       <div class="rename reveal" aria-label="Example renames">
-        <div class="rrow"><span class="from">statement_83721.pdf</span><span class="to">HDFC 2026-11-29.pdf</span><span class="where"><span class="chip" style="--cc:var(--c-fin)">Finance</span><span class="tagdot" style="--tc:#FF5F57">Finance</span></span></div>
-        <div class="rrow"><span class="from">INV-0042(1).pdf</span><span class="to">2026-11-30 Airtel invoice.pdf</span><span class="where"><span class="chip" style="--cc:var(--c-fin)">Finance</span><span class="tagdot" style="--tc:#FF5F57">Red</span></span></div>
-        <div class="rrow"><span class="from">Contract_v3_FINAL_final.docx</span><span class="to">2026-12-01 Contract_v3.docx</span><span class="where"><span class="chip" style="--cc:var(--c-doc)">Acme › Documents</span></span></div>
-        <div class="rule">When a file comes from <em>hdfcbank.com</em>:<br>name it <em>bank + date</em> · tag it <em>Finance</em></div>
+        <div class="rrow"><span class="from">scan_0042.pdf</span><span class="to">2026-11-29 Airtel Invoice.pdf</span><span class="where"><span class="chip" style="--cc:var(--c-doc)">Documents</span></span></div>
+        <div class="rrow"><span class="from">WhatsApp Image 2026-11-30 at 10.32.11.png</span><span class="to">2026-11-29 Airtel Invoice.png</span><span class="where"><span class="chip" style="--cc:var(--c-fin)">WhatsApp</span></span></div>
+        <div class="rule">Off until you turn it on, folder by folder.<br>Locked PDFs stay closed.</div>
       </div>
     </div>
   </section>
@@ -571,7 +580,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         </div>
         <ul>
           <li><svg><use href="#tick"/></svg><span>Sorts Downloads, Desktop and any folder you pick</span></li>
-          <li><svg><use href="#tick"/></svg><span>Rules that give files clear names and tags</span></li>
+          <li><svg><use href="#tick"/></svg><span>Names bills and scans by reading them on your Mac</span></li>
           <li><svg><use href="#tick"/></svg><span>Undo any move, back to any point</span></li>
           <li><svg><use href="#tick"/></svg><span>A folder for each Chrome profile: work, personal, every client</span></li>
           <li><svg><use href="#tick"/></svg><span>Search every file it has moved</span></li>
@@ -590,7 +599,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <details><summary>Can it delete my files?</summary><p>No. It only moves, renames and tags files. It never replaces a file: if a name is taken, the new one gets “(2)” added. Exact duplicates are pointed out and left where they are.</p></details>
         <details><summary>How do I know it really can't use the internet?</summary><p>Paste <code>codesign -d --entitlements - "/Applications/File Organiser.app"</code> into Terminal. You'll see everything the app is allowed to do, and internet access isn't on the list. Without it, macOS won't let the app go online. You can also watch it with Little Snitch, LuLu or Activity Monitor.</p></details>
         <details><summary>Does it read my Chrome history?</summary><p>Only if you turn on Chrome profile folders, and then only two things: which profile each file was downloaded in, and the profiles' names. It can look but never change anything in Chrome, and you can take its access back any time. You can skip this step entirely.</p></details>
-        <details><summary>What about files I download in Safari?</summary><p>They're sorted by what they are and which website they came from, so a bank statement still goes to Finance. Profile folders need Chrome, so downloads from Safari or Mail aren't split into work and personal.</p></details>
+        <details><summary>What about files I download in Safari?</summary><p>They're sorted by what they are and which website they came from, so a statement from a bank site it knows still goes to Finance. Profile folders need Chrome, so downloads from Safari or Mail aren't split into work and personal.</p></details>
         <details><summary>Does it work on my Mac?</summary><p>It needs a Mac with an M1 chip or newer, on macOS 15 (Sequoia) or later. To check, open the Apple menu and choose About This Mac: next to Chip it should say M1, M2, M3 or newer. It doesn't run on Intel Macs.</p></details>
         <details><summary>Is Early Access a subscription?</summary><p>No. You pay $10 once and get the full app.</p></details>
         <details><summary>Could it move hundreds of files without asking?</summary><p>No. You choose how many files may move at once. If a tidy-up would move more, it stops and asks you first.</p></details>
@@ -750,8 +759,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   {
     const C = {Finance:'var(--c-fin)', Documents:'var(--c-doc)', Images:'var(--c-img)', Installers:'var(--c-inst)', Screenshots:'var(--c-shot)', Acme:'var(--c-doc)', Mehta:'var(--c-fin)'};
     const rows = [
-      {name:'HDFC 2026-11-29.pdf', was:'statement_83721.pdf', folder:'Finance', tags:['Finance'], back:false},
-      {name:'2026-11-30 Airtel invoice.pdf', was:'INV-0042(1).pdf', folder:'Finance', tags:['Red'], back:false},
+      {name:'statement_83721.pdf', folder:'Finance', tags:['Finance'], back:false},
+      {name:'2026-11-29 Airtel Invoice.pdf', was:'scan_0042.pdf', folder:'Documents', tags:['Red'], back:false},
       {name:'Signed contract.pdf', folder:'Acme › Documents', tags:[], back:false},
       {name:'GST return Nov.xlsx', folder:'Mehta & Co › Documents', tags:[], back:false},
       {name:'Payslip Nov.pdf', folder:'Finance', tags:['Finance'], back:false},
