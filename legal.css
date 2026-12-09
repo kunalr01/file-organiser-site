@@ -1,21 +1,21 @@
 /* Terms, privacy and refund pages. Colours and type match index.html. */
-:root{color-scheme:light;--desk:#EDF0F4;--paper:#FFFFFF;--ink:#0E1420;--ink-2:#525C6E;--ink-3:#5F6878;--line:#D9DEE6;--link:#2F6BFF;
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root{color-scheme:light;--desk:#F4F6F8;--paper:#FFFFFF;--ink:#0E1420;--ink-2:#525C6E;--ink-3:#525C6E;--line:#D9DEE6;--link:#0A6CDB;
+  --display:"Geist",ui-sans-serif,system-ui,sans-serif;--body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 header .wrap{display:flex;align-items:center;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:30px;height:30px}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.logo img{width:30px;height:30px}
 main{max-width:768px;margin:0 auto;padding:40px 24px 88px}
-h1{font:800 clamp(38px,5vw,56px)/1 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+h1{font:500 clamp(40px,5vw,60px)/1 var(--display);letter-spacing:-.045em;margin:0 0 14px}
 .date{font:400 13px/1.4 var(--mono);color:var(--ink-3);margin:0 0 32px}
 .short{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:22px 26px;margin:0 0 40px;font-size:18px}
-h2{font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin:40px 0 10px}
+h2{font:500 24px/1.2 var(--display);letter-spacing:-.02em;margin:40px 0 10px}
 p,ul,ol{margin:0 0 14px;color:var(--ink-2)}
-.short,b{color:var(--ink)}
+.short,b{color:var(--ink)}b{font-weight:500}
 ul,ol{padding-left:22px}
 li{margin-bottom:8px}
 main a{color:var(--link);text-underline-offset:3px}

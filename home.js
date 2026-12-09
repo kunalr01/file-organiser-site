@@ -1,0 +1,186 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  // ---- hero: every dot is a file. Undo in the toast makes the mess again, and it sorts itself again. ----
+  if ($('#dots')) { const toast = $('#toast'), say = n => { $('#toast-t').textContent = `Tidied ${n.toLocaleString('en')} files`; };
+  const field = DioDots($('#dots'), {
+    host: $('#hero'), hold: 800,
+    place: (W, H) => W <= 860
+      ? { size: Math.min(W * 1.12, 640), x: (W - Math.min(W * 1.12, 640)) / 2, y: H - Math.min(W * 1.12, 640) * .68, gap: 7 }
+      : (s => ({ size: s, x: W - s * .985, y: H - s * .86, gap: Math.max(8, s / 78) }))(Math.min(W * .56, H)),
+    onTidy: n => { say(n); toast.classList.add('show'); }
+  });
+  if (reduce) toast.remove();
+  $('#again')?.addEventListener('click', () => { toast.classList.remove('show'); track('Demo used', { action: 'mess' }); field.mess(); }); }
+
+  // ---- pull apart ----
+  if ($('#pull')) {
+    const K = ['documents', 'images', 'videos', 'installers', 'archives'];
+    const F = [['Signed contract','PDF',0],['IMG_4821','HEIC',1],['GST return Nov','XLSX',0],['Payslip Nov','PDF',0],['logo-v2','PNG',1],['Zoom','PKG',3],['brand-film','MOV',2],['Q4 review','KEY',0],['Contract_v3_FINAL','DOCX',0],['photos-goa','ZIP',4],['Invoice 112','PDF',0],['Screenshot 10.32','PNG',1],['scan_0042','PDF',0],['Flight ticket','PDF',0],['Untitled 7','DOCX',0],['school-form','PDF',0],['wedding-clip','MP4',2],['Figma','DMG',3],['tax-2025','ZIP',4],['passport','JPG',1]];
+    let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const cols = innerWidth < 620 ? 4 : 13, rows = innerWidth < 620 ? 6 : 6;
+    let h = '', n = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const [name, ext, k] = F[(n++ * 7 + r) % F.length];
+      h += `<div class="sheet" style="--k:var(--kind-${K[k]});left:${((c + .5 + (rnd() - .5) * .9) / cols * 100).toFixed(1)}%;top:${((r + .6 + (rnd() - .5) * .8) / rows * 100).toFixed(1)}%;transform:rotate(${((rnd() - .5) * 34).toFixed(1)}deg);z-index:${rnd() * 30 | 0}"><i>${ext}</i><span>${name}.${ext.toLowerCase()}</span></div>`;
+    }
+    $('#mess').innerHTML = h; $('#mess').style.cssText = 'position:absolute;inset:0;isolation:isolate';
+    const pull = $('#pull'), wipe = $('#wipe');
+    let held = false;
+    const set = v => { pull.style.setProperty('--x', v); wipe.value = v; wipe.setAttribute('aria-valuetext', `${100 - Math.round(v)}% tidied`); };
+    wipe.step = .1;
+    wipe.addEventListener('input', () => { if (!held) track('Demo used', { action: 'wipe' }); held = true; set(+wipe.value); });
+    wipe.addEventListener('pointerdown', () => { held = true; });
+    const rest = innerWidth <= 980 ? 18 : 34;
+    if (reduce) set(rest); else {
+      set(96);
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; io.disconnect();
+        const t0 = performance.now() + 350;
+        (function go(t) { if (held) return; const p = Math.min(1, Math.max(0, (t - t0) / 1700)); set(96 - (96 - rest) * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(go); })(t0);
+      }, { threshold: .45 });
+      io.observe(pull);
+    }
+  }
+
+  // ---- the sorting line ----
+  if ($('#iso')) {
+    const { at, box, folder, solid, flat, plane } = DioIso, svg = $('#iso');
+    const ink = '#0E1420', rail = '#7C8798', grey = '#D9DEE6';
+    const ride = (inner, from, to, t, d, cls = '') => { const a = at(...from), b = at(...to); return `<g class="ride ${cls}" style="--x0:${a[0]}px;--y0:${a[1]}px;--x1:${b[0]}px;--y1:${b[1]}px;--t:${t}s;--d:${d}s">${inner}</g>`; };
+    let g = '';
+    const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
+    // out: work on one belt, personal on the other
+    [[-130, 'Work'], [130, 'Personal']].forEach(([x, label], i) => {
+      g += strip(x, -1300, 0, 58);
+      const f = solid(folder(-50, -38, 100, 76, 9, 14), 0, 16, { top: i ? '#FFFFFF' : '#157E5A', side: grey });
+      for (let k = 0; k < 6; k++) g += ride(f, [x, -60], [x, -1260], 18, -k * 3 - i * 1.5);
+      g += `<text transform="${plane(i ? x + 92 : x - 84, i ? -120 : -290, 0)} rotate(-90)" font-family="Geist, system-ui" font-size="30" font-weight="500" letter-spacing="-.8" fill="${ink}">${label}</text>`;
+    });
+    g += strip(0, 0, 1200, 80);
+    // Dio
+    g += flat(box(-178, -126, 392, 312, 44), 0, 'fill="#0E1420" opacity=".07"');
+    g += solid(box(-190, -150, 380, 300, 40), 0, 74, { side: '#FFFFFF', side2: grey });
+    const slot = [at(-66, 150, 2), at(66, 150, 2), at(66, 150, 30), at(-66, 150, 30)];
+    g += `<path d="M${slot.map(p => p.join(' ')).join('L')}Z" fill="${ink}"/>`;
+    g += flat(box(-128, -98, 256, 196, 26), 74, `fill="#F4F6F8" stroke="${rail}"`);
+    [['#157E5A', '#0B7A55', 88, 0], ['#22C08A', '#157E5A', 130, 5], ['#54E8B2', '#22C08A', 172, 10]].forEach(([top, side, z, hh], i) => {
+      g += `<g class="hover" style="--h:${hh};--d:${-i * .35}s">${solid(folder(-110, -80, 220, 160, 18, 28), z, 14, { top, side })}</g>`;
+    });
+    // in: everyone's files, mixed, sliding into the slot
+    const clip = [at(-200, 150, 8), at(200, 150, 8), at(200, 1400, 8), at(-200, 1400, 8)];
+    const P = [['A', '#2F6BFF'], ['K', '#9B51E0'], ['M', '#A0703C'], ['K', '#9B51E0'], ['A', '#2F6BFF']];
+    g += `<clipPath id="slot"><path d="M${clip.map(p => p.join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#slot)">`;
+    P.forEach(([l, c], k) => {
+      const sheet = solid(box(-42, -52, 84, 104, 10), 0, 7, { side: grey })
+        + `<g transform="${plane(0, 0, 7)}"><rect x="-26" y="14" width="52" height="6" rx="3" fill="${grey}"/><rect x="-26" y="28" width="34" height="6" rx="3" fill="${grey}"/><circle cx="-10" cy="-18" r="17" fill="${c}"/><text x="-10" y="-11" text-anchor="middle" font-family="Geist, system-ui" font-size="19" font-weight="600" fill="#fff">${l}</text></g>`;
+      g += ride(sheet, [0, 1020], [0, 80], 14, -k * 2.8, 'in');
+    });
+    g += '</g>';
+    const size = () => {
+      const narrow = innerWidth <= 980;
+      svg.setAttribute('viewBox', narrow ? '-400 -410 830 830' : (svg.dataset.view || '-770 -530 1280 900'));
+      svg.setAttribute('preserveAspectRatio', narrow ? 'xMidYMid slice' : 'xMidYMax slice');
+    };
+    svg.innerHTML = g; size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => svg.classList.toggle('paused', !e.isIntersecting)).observe(svg);
+  }
+
+  // ---- search & filter demo: same matching as the app (every word, any field, case and accents ignored) ----
+  {
+    const C = {Finance:'var(--folder-leaf)', Documents:'var(--kind-documents)', Images:'var(--kind-images)', Installers:'var(--kind-installers)', Screenshots:'var(--kind-installers)', Acme:'var(--kind-documents)', Mehta:'var(--kind-archives)'};
+    const rows = [
+      {name:'statement_83721.pdf', folder:'Finance', tags:['Finance'], back:false},
+      {name:'2026-11-29 Airtel Invoice.pdf', was:'scan_0042.pdf', folder:'Documents', tags:['Red'], back:false},
+      {name:'Signed contract.pdf', folder:'Acme › Documents', tags:[], back:false},
+      {name:'GST return Nov.xlsx', folder:'Mehta & Co › Documents', tags:[], back:false},
+      {name:'Payslip Nov.pdf', folder:'Finance', tags:['Finance'], back:false},
+      {name:'Flight ticket.pdf', folder:'Documents', tags:[], back:true},
+      {name:'IMG_4821.HEIC', folder:'Images', tags:[], back:false},
+      {name:'Zoom.pkg', folder:'Installers', tags:[], back:false},
+      {name:'Screenshot 2026-11-29 at 10.00.png', folder:'Screenshots › 2026-11', tags:[], back:false}
+    ];
+    const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const colour = f => C[f.split(/[ ›]/)[0]] || 'var(--control-border)';
+    const q = $('#q'), show = $('#show'), hits = $('#hits'), chipsEl = $('#fchips');
+    let folder = null, used = false;
+    const folders = ['All folders', ...new Set(rows.map(r => r.folder.split(' › ')[0]))];
+    chipsEl.innerHTML = folders.map((f, i) => `<button type="button" class="fchip" data-f="${i ? esc(f) : ''}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('');
+    const mark = (text, terms) => {
+      let out = esc(text);
+      for (const t of terms) {
+        const i = fold(text).indexOf(t);
+        if (i >= 0) out = esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + t.length)) + '</mark>' + esc(text.slice(i + t.length));
+        if (i >= 0) break;
+      }
+      return out;
+    };
+    function render() {
+      const terms = fold(q.value).split(/\s+/).filter(Boolean);
+      const st = show.value;
+      show.classList.toggle('on', st !== 'Everything');
+      const list = rows.filter(r => {
+        const fields = [r.name, r.was || '', r.folder, ...r.tags].map(fold);
+        return terms.every(t => fields.some(f => f.includes(t)))
+          && (st === 'Everything' || (st === 'Put Back') === r.back)
+          && (!folder || r.folder.split(' › ')[0] === folder);
+      });
+      hits.innerHTML = list.length ? list.map(r => `<li class="hit${r.back ? ' back' : ''}">
+          <span class="nm">${mark(r.name, terms)}</span>
+          ${r.was ? `<span class="was">was ${mark(r.was, terms)}</span>` : ''}
+          <span class="where">${r.back ? '<span class="st">Put back</span>' : ''}<span class="chip" style="--k:${colour(r.folder)}">${esc(r.folder)}</span>${r.tags.map(t => `<span class="tagdot" style="--tc:var(--danger)">${esc(t)}</span>`).join('')}</span>
+        </li>`).join('')
+        : `<li class="nohit">No tidied files match${q.value.trim() ? ` “${esc(q.value.trim())}”` : ''} with this filter.<br><button type="button" class="soft" id="clear">Clear search and filter</button></li>`;
+    }
+    function touch() { if (!used) { used = true; track('Search used'); } }
+    q.addEventListener('input', () => { touch(); render(); });
+    show.addEventListener('change', () => { touch(); render(); });
+    chipsEl.addEventListener('click', e => {
+      const b = e.target.closest('.fchip'); if (!b) return;
+      touch(); folder = b.dataset.f || null;
+      chipsEl.querySelectorAll('.fchip').forEach(x => x.setAttribute('aria-pressed', x === b));
+      render();
+    });
+    hits.addEventListener('click', e => {
+      if (e.target.id !== 'clear') return;
+      q.value = ''; show.value = 'Everything'; folder = null;
+      chipsEl.querySelectorAll('.fchip').forEach((x, i) => x.setAttribute('aria-pressed', i === 0));
+      render(); q.focus();
+    });
+    document.querySelectorAll('.try [data-q]').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; touch(); render(); }));
+    q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; render(); } });
+    render();
+  }
+
+  // ---- timeline undo ----
+  document.querySelectorAll('[data-row]').forEach(row => {
+    const b = row.querySelector('.soft'), w = row.querySelector('.what'), orig = w.textContent;
+    b.addEventListener('click', () => {
+      row.classList.add('back'); w.textContent = 'All put back';
+      setTimeout(() => { row.classList.remove('back'); w.textContent = orig; }, 2600);
+    });
+  });
+
+  // ---- copy command ----
+  $('#copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText($('#cmd').textContent); e.target.textContent = 'Copied'; }
+    catch { e.target.textContent = 'Select and copy'; }
+    setTimeout(() => e.target.textContent = 'Copy command', 1800);
+  });
+
+  // ---- A/B events. Goal: "Checkout clicked" (buttons that will open checkout). ----
+  document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () =>
+    track(a.hasAttribute('data-checkout') ? 'Checkout clicked' : 'CTA clicked', { place: a.dataset.cta })));
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); track('Pricing seen'); } }, {threshold:.3});
+  seen.observe(document.querySelector('#pricing'));
+
+
+  // ---- the nav is dark glass over night artwork, light everywhere else ----
+  const nav = $('#nav'), nights = [...document.querySelectorAll('.hero, .privacy, .end-in')];
+  let tick = false;
+  const tone = () => { tick = false; const y = 50; nav.classList.toggle('dark', nights.some(n => { const b = n.getBoundingClientRect(); return b.top <= y && b.bottom >= y; })); };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true });
+  tone();
+})();
