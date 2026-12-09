@@ -53,16 +53,16 @@
     // A profile's badge, lying flat on a surface at height z: the same badge rides in on the file and out on its folder.
     const badge = (l, c, x, y, z, r = 17) => `<g transform="${plane(x, y, z)}"><circle r="${r}" fill="${c}"/><text y="${(r * .38).toFixed(1)}" text-anchor="middle" font-family="Geist, system-ui" font-size="${(r * 1.1).toFixed(1)}" font-weight="600" fill="#fff">${l}</text></g>`;
     const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
-    // out: work on one belt, personal on the other
-    [[-130, 'Work'], [130, 'Personal']].forEach(([x, label], i) => {
+    // out: named folders, a Chrome profile's own folder (Work, Freelance) among the file-type folders
+    const named = (name, c, z) => `<g transform="${plane(0, 8, z)}"><text y="6" text-anchor="middle" font-family="Geist, system-ui" font-size="17" font-weight="600" letter-spacing="-.2" fill="#fff">${name}</text></g>`;
+    const out = [['Images', '#9B51E0'], ['Work', '#2F6BFF'], ['Documents', '#2F6BFF'], ['Freelance', '#A0703C'], ['Videos', '#E2457A'], ['Installers', '#5B5BD6']];
+    [-130, 130].forEach((x, i) => {
       g += strip(x, -1300, 0, 58);
-      const who = i ? [['K', '#9B51E0']] : [['A', '#2F6BFF'], ['M', '#A0703C']];
       for (let k = 0; k < 6; k++) {
-        const [l, c] = who[k % who.length];
-        const f = solid(folder(-50, -38, 100, 76, 9, 14), 0, 16, { top: i ? '#FFFFFF' : '#157E5A', side: grey }) + badge(l, c, 6, 8, 16, 15);
+        const [name, c] = out[(k + i * 3) % out.length];
+        const f = solid(folder(-54, -40, 108, 80, 9, 14), 0, 16, { top: c, side: grey }) + named(name, c, 16);
         g += ride(f, [x, -60], [x, -1260], 18, -k * 3 - i * 1.5);
       }
-      g += `<text transform="${plane(i ? x + 92 : x - 84, i ? -120 : -290, 0)} rotate(-90)" font-family="Geist, system-ui" font-size="30" font-weight="500" letter-spacing="-.8" fill="${ink}">${label}</text>`;
     });
     g += strip(0, 0, 1200, 80);
     // Dio
@@ -76,7 +76,7 @@
     });
     // in: everyone's files, mixed, sliding into the slot
     const clip = [at(-200, 150, 8), at(200, 150, 8), at(200, 1400, 8), at(-200, 1400, 8)];
-    const P = [['A', '#2F6BFF'], ['K', '#9B51E0'], ['M', '#A0703C'], ['K', '#9B51E0'], ['A', '#2F6BFF']];
+    const P = [['W', '#2F6BFF'], ['P', '#9B51E0'], ['F', '#A0703C'], ['P', '#9B51E0'], ['W', '#2F6BFF']];
     g += `<clipPath id="slot"><path d="M${clip.map(p => p.join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#slot)">`;
     P.forEach(([l, c], k) => {
       const sheet = solid(box(-42, -52, 84, 104, 10), 0, 7, { side: grey })
@@ -95,12 +95,12 @@
 
   // ---- search & filter demo: same matching as the app (every word, any field, case and accents ignored) ----
   {
-    const C = {Finance:'var(--folder-leaf)', Documents:'var(--kind-documents)', Images:'var(--kind-images)', Installers:'var(--kind-installers)', Screenshots:'var(--kind-installers)', Acme:'var(--kind-documents)', Mehta:'var(--kind-archives)'};
+    const C = {Finance:'var(--folder-leaf)', Documents:'var(--kind-documents)', Images:'var(--kind-images)', Installers:'var(--kind-installers)', Screenshots:'var(--kind-installers)', Work:'var(--kind-documents)', Freelance:'var(--kind-archives)'};
     const rows = [
       {name:'statement_83721.pdf', folder:'Finance', tags:['Finance'], back:false},
       {name:'2026-11-29 Airtel Invoice.pdf', was:'scan_0042.pdf', folder:'Documents', tags:['Red'], back:false},
-      {name:'Signed contract.pdf', folder:'Acme › Documents', tags:[], back:false},
-      {name:'GST return Nov.xlsx', folder:'Mehta & Co › Documents', tags:[], back:false},
+      {name:'Signed contract.pdf', folder:'Work › Documents', tags:[], back:false},
+      {name:'GST return Nov.xlsx', folder:'Freelance › Documents', tags:[], back:false},
       {name:'Payslip Nov.pdf', folder:'Finance', tags:['Finance'], back:false},
       {name:'Flight ticket.pdf', folder:'Documents', tags:[], back:true},
       {name:'IMG_4821.HEIC', folder:'Images', tags:[], back:false},
