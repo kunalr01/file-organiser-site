@@ -6,6 +6,7 @@
 <title>Dio: work here, personal there. Never search your Downloads again.</title>
 <meta name="description" content="Dio keeps work and personal downloads apart on your Mac, sorting each file by the Chrome profile that saved it, so you never search through the other half. It can't reach the internet, and every move can be undone. macOS 15 or later, Apple silicon.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Change these four addresses when the site gets its own domain. -->
 <link rel="canonical" href="https://getdio.app/">
 <meta property="og:url" content="https://getdio.app/">
@@ -45,7 +46,7 @@
 </svg>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Dio home"><img src="favicon.svg" width="30" height="30" alt="">Dio</a>
+  <a class="logo" href="#top" aria-label="Dio home"><img src="dio-icon.svg" width="34" height="34" alt="">Dio</a>
   <nav aria-label="Page sections"><ul><li><a href="#apart">Chrome profiles</a></li><li><a href="#how">How it works</a></li><li><a href="#undo">Undo</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#pricing">Pricing</a></li></ul></nav>
   <a class="btn" href="#pricing" data-cta="nav">Get Early Access</a>
 </header>
@@ -54,12 +55,12 @@
 <div class="rails"><section class="band line vc-hero" id="hero" aria-labelledby="hero-h">
   <div class="line-copy"><h1 id="hero-h">Downloads that <em>sort themselves</em></h1>
     
-    <p class="sub"><b>Work and personal never mix, so you never search again.</b> Dio sees which Chrome profile you downloaded a file in, and puts it in the right folder.</p>
+    <p class="sub"><b>You already keep work and personal apart in Chrome.</b> Dio keeps your downloads apart the same way. Work profile, work folder. Personal profile, personal folder.</p>
     <div class="row"><a class="btn" href="#pricing" data-cta="hero">Get Early Access <span>$10 once</span></a><a class="btn btn-line" href="#apart">See how it sorts</a></div>
     <ul class="facts"><li><svg aria-hidden="true"><use href="#tick"/></svg>No subscription</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Undo any move</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Never deletes a file</li></ul>
     <p class="req">For Macs with an M1 chip or newer, on macOS 15 or later</p></div>
   <svg class="iso" id="iso" data-view="-880 -560 1280 900" role="img" aria-label="Mixed downloads ride a belt into Dio and leave on two separate belts, one for work and one for personal"></svg>
-  <div class="who"><span class="pill" style="--k:var(--kind-documents)"><i>A</i>acme.com <span>goes to Acme</span></span><span class="pill" style="--k:var(--kind-archives)"><i>M</i>Mehta &amp; Co <span>goes to Mehta &amp; Co</span></span><span class="pill" style="--k:var(--kind-images)"><i>K</i>Personal <span>sorted by type</span></span></div>
+  <div class="who picker"><p>Your Chrome profiles</p><ul aria-label="Where each Chrome profile's downloads go"><li style="--k:var(--kind-documents)"><i aria-hidden="true">A</i><b>Work</b><span>to Acme</span></li><li style="--k:var(--kind-archives)"><i aria-hidden="true">M</i><b>Mehta &amp; Co</b><span>to Mehta &amp; Co</span></li><li style="--k:var(--kind-images)"><i aria-hidden="true">K</i><b>Personal</b><span>to Personal</span></li></ul></div>
 </section></div>
 
 <div class="rails"><div class="band cols facts4">
@@ -164,7 +165,7 @@ com.apple.security.files.bookmarks.app-scope       <span class="v">true</span>
   <svg class="tab" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M150 400V50a50 50 0 0 1 50-50H460c90 0 78 62 170 62h560a50 50 0 0 1 50 50v288z" fill="#157E5A"/><path d="M72 400V168a54 54 0 0 1 54-54H430c100 0 86 70 190 70h660a54 54 0 0 1 54 54v162z" fill="#22C08A"/><path d="M0 400V296a58 58 0 0 1 58-58H400c110 0 94 78 206 78h776a58 58 0 0 1 58 58v26z" fill="#0A0D16"/></svg>
   <div class="end-in">
     <section aria-labelledby="final-h"><h2 id="final-h">Keep work and personal apart, <em>starting today</em></h2><p class="sub">$10 once. Your files never leave your Mac, and you can check.</p><div class="row"><a class="btn" href="#buy" data-cta="final" data-checkout>Get Early Access <span>$10 once</span></a></div></section>
-    <footer class="foot"><span>Dio, for Macs with M1 or newer, on macOS 15 or later</span><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></footer>
+    <footer class="foot"><span class="foot-brand"><img src="dio-mark-on-dark.svg" width="24" height="24" alt="">Dio, for Macs with M1 or newer, on macOS 15 or later</span><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></footer>
   </div>
 </div>
 <script src="iso.js"></script><script src="home.js"></script>

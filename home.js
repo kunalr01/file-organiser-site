@@ -50,12 +50,18 @@
     const ink = '#0E1420', rail = '#7C8798', grey = '#D9DEE6';
     const ride = (inner, from, to, t, d, cls = '') => { const a = at(...from), b = at(...to); return `<g class="ride ${cls}" style="--x0:${a[0]}px;--y0:${a[1]}px;--x1:${b[0]}px;--y1:${b[1]}px;--t:${t}s;--d:${d}s">${inner}</g>`; };
     let g = '';
+    // A profile's badge, lying flat on a surface at height z: the same badge rides in on the file and out on its folder.
+    const badge = (l, c, x, y, z, r = 17) => `<g transform="${plane(x, y, z)}"><circle r="${r}" fill="${c}"/><text y="${(r * .38).toFixed(1)}" text-anchor="middle" font-family="Geist, system-ui" font-size="${(r * 1.1).toFixed(1)}" font-weight="600" fill="#fff">${l}</text></g>`;
     const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
     // out: work on one belt, personal on the other
     [[-130, 'Work'], [130, 'Personal']].forEach(([x, label], i) => {
       g += strip(x, -1300, 0, 58);
-      const f = solid(folder(-50, -38, 100, 76, 9, 14), 0, 16, { top: i ? '#FFFFFF' : '#157E5A', side: grey });
-      for (let k = 0; k < 6; k++) g += ride(f, [x, -60], [x, -1260], 18, -k * 3 - i * 1.5);
+      const who = i ? [['K', '#9B51E0']] : [['A', '#2F6BFF'], ['M', '#A0703C']];
+      for (let k = 0; k < 6; k++) {
+        const [l, c] = who[k % who.length];
+        const f = solid(folder(-50, -38, 100, 76, 9, 14), 0, 16, { top: i ? '#FFFFFF' : '#157E5A', side: grey }) + badge(l, c, 6, 8, 16, 15);
+        g += ride(f, [x, -60], [x, -1260], 18, -k * 3 - i * 1.5);
+      }
       g += `<text transform="${plane(i ? x + 92 : x - 84, i ? -120 : -290, 0)} rotate(-90)" font-family="Geist, system-ui" font-size="30" font-weight="500" letter-spacing="-.8" fill="${ink}">${label}</text>`;
     });
     g += strip(0, 0, 1200, 80);
@@ -74,7 +80,7 @@
     g += `<clipPath id="slot"><path d="M${clip.map(p => p.join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#slot)">`;
     P.forEach(([l, c], k) => {
       const sheet = solid(box(-42, -52, 84, 104, 10), 0, 7, { side: grey })
-        + `<g transform="${plane(0, 0, 7)}"><rect x="-26" y="14" width="52" height="6" rx="3" fill="${grey}"/><rect x="-26" y="28" width="34" height="6" rx="3" fill="${grey}"/><circle cx="-10" cy="-18" r="17" fill="${c}"/><text x="-10" y="-11" text-anchor="middle" font-family="Geist, system-ui" font-size="19" font-weight="600" fill="#fff">${l}</text></g>`;
+        + `<g transform="${plane(0, 0, 7)}"><rect x="-26" y="14" width="52" height="6" rx="3" fill="${grey}"/><rect x="-26" y="28" width="34" height="6" rx="3" fill="${grey}"/></g>` + badge(l, c, -10, -18, 7);
       g += ride(sheet, [0, 1020], [0, 80], 14, -k * 2.8, 'in');
     });
     g += '</g>';
