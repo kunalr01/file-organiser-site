@@ -291,7 +291,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .vc-hero .line-copy{padding-top:150px;max-width:700px}
 .vc-hero .line-copy h1{font-size:clamp(46px,5.4vw,84px)}
 .vc-hero .sub{margin:24px 0 32px;max-width:26em}.vc-hero .sub b{display:block;font-weight:500;color:var(--text)}
-.vc-hero .row,.vc-hero .facts{pointer-events:auto}.vc-hero .req{display:none}
+.vc-hero .row,.vc-hero .facts{pointer-events:auto}.vc-hero .req{margin-top:10px}
 @media(max-width:1180px) and (min-width:981px){.vc-hero .sub{max-width:19em}.vc-hero .line-copy h1{font-size:62px}}
 .profiles{padding:8px}
 .pf-head{display:flex;justify-content:space-between;padding:14px 16px 8px;font-size:14px;color:var(--text-secondary)}
