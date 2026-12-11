@@ -158,6 +158,9 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .picker i{width:48px;height:48px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:600 20px/1 var(--sans);font-style:normal;margin-bottom:6px}
 .picker b{font-weight:500;font-size:15px}.picker span{font-size:13px;color:var(--text-secondary)}
 .paused .ride,.paused .hover{animation-play-state:paused}
+.line svg.iso .hit{pointer-events:auto;cursor:pointer}
+.iso .lift{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.iso .ride:hover .lift{transform:translateY(-18px)}.iso .dio:hover .lift{transform:translateY(calc(var(--n)*-16px))}}
 
 /* steps */
 .step{display:flex;flex-direction:column;min-height:400px}

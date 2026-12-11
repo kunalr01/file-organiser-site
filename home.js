@@ -50,6 +50,8 @@
     const ink = '#0E1420', rail = '#7C8798', grey = '#D9DEE6';
     const ride = (inner, from, to, t, d, cls = '') => { const a = at(...from), b = at(...to); return `<g class="ride ${cls}" style="--x0:${a[0]}px;--y0:${a[1]}px;--x1:${b[0]}px;--y1:${b[1]}px;--t:${t}s;--d:${d}s">${inner}</g>`; };
     let g = '';
+    // Things that react to the pointer: a still footprint catches it, so the part that lifts never slips out from under it.
+    const hot = (inner, foot, z) => flat(foot, z, 'fill="transparent"') + `<g class="lift">${inner}</g>`;
     // A profile's badge, lying flat on a surface at height z: the same badge rides in on the file and out on its folder.
     const badge = (l, c, x, y, z, r = 17) => `<g transform="${plane(x, y, z)}"><circle r="${r}" fill="${c}"/><text y="${(r * .38).toFixed(1)}" text-anchor="middle" font-family="Geist, system-ui" font-size="${(r * 1.1).toFixed(1)}" font-weight="600" fill="#fff">${l}</text></g>`;
     const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
@@ -61,19 +63,21 @@
       for (let k = 0; k < 6; k++) {
         const [name, c] = out[(k + i * 3) % out.length];
         const f = solid(folder(-54, -40, 108, 80, 9, 14), 0, 16, { top: c, side: grey }) + named(name, c, 16);
-        g += ride(f, [x, -60], [x, -1260], 18, -k * 3 - i * 1.5);
+        g += ride(hot(f, box(-54, -40, 108, 80, 9), 16), [x, -60], [x, -1260], 18, -k * 3 - i * 1.5, 'hit');
       }
     });
     g += strip(0, 0, 1200, 80);
     // Dio
+    g += '<g class="dio hit">';
     g += flat(box(-178, -126, 392, 312, 44), 0, 'fill="#0E1420" opacity=".07"');
     g += solid(box(-190, -150, 380, 300, 40), 0, 74, { side: '#FFFFFF', side2: grey });
     const slot = [at(-66, 150, 2), at(66, 150, 2), at(66, 150, 30), at(-66, 150, 30)];
     g += `<path d="M${slot.map(p => p.join(' ')).join('L')}Z" fill="${ink}"/>`;
     g += flat(box(-128, -98, 256, 196, 26), 74, `fill="#F4F6F8" stroke="${rail}"`);
     [['#157E5A', '#0B7A55', 88, 0], ['#22C08A', '#157E5A', 130, 5], ['#54E8B2', '#22C08A', 172, 10]].forEach(([top, side, z, hh], i) => {
-      g += `<g class="hover" style="--h:${hh};--d:${-i * .35}s">${solid(folder(-110, -80, 220, 160, 18, 28), z, 14, { top, side })}</g>`;
+      g += `<g class="hover" style="--h:${hh};--d:${-i * .35}s"><g class="lift" style="--n:${i + 1}">${solid(folder(-110, -80, 220, 160, 18, 28), z, 14, { top, side })}</g></g>`;
     });
+    g += '</g>';
     // in: everyone's files, mixed, sliding into the slot
     const clip = [at(-200, 150, 8), at(200, 150, 8), at(200, 1400, 8), at(-200, 1400, 8)];
     const P = [['W', '#2F6BFF'], ['P', '#9B51E0'], ['F', '#A0703C'], ['P', '#9B51E0'], ['W', '#2F6BFF']];
@@ -81,7 +85,7 @@
     P.forEach(([l, c], k) => {
       const sheet = solid(box(-42, -52, 84, 104, 10), 0, 7, { side: grey })
         + `<g transform="${plane(0, 0, 7)}"><rect x="-26" y="14" width="52" height="6" rx="3" fill="${grey}"/><rect x="-26" y="28" width="34" height="6" rx="3" fill="${grey}"/></g>` + badge(l, c, -10, -18, 7);
-      g += ride(sheet, [0, 1020], [0, 80], 14, -k * 2.8, 'in');
+      g += ride(hot(sheet, box(-42, -52, 84, 104, 10), 7), [0, 1020], [0, 80], 14, -k * 2.8, 'in hit');
     });
     g += '</g>';
     const size = () => {
@@ -90,6 +94,26 @@
       svg.setAttribute('preserveAspectRatio', narrow ? 'xMidYMid slice' : 'xMidYMax slice');
     };
     svg.innerHTML = g; size(); addEventListener('resize', size);
+    // click: a file or folder hops; Dio throws its lids up and the belts run fast for a moment
+    let calm;
+    svg.addEventListener('click', e => {
+      const hit = e.target.closest('.hit');
+      if (!hit || reduce) return;
+      const dio = hit.classList.contains('dio');
+      hit.querySelectorAll('.lift').forEach((el, i) => el.animate([
+        { transform: getComputedStyle(el).transform, easing: 'cubic-bezier(.2,.7,.3,1)' },
+        { transform: `translateY(${dio ? -(i + 1) * 34 : -56}px)`, offset: dio ? .22 : .4, easing: 'cubic-bezier(.45,0,.25,1)' }
+      ], { duration: dio ? 1600 : 520, delay: i * 60 }));
+      if (!dio) return;
+      const belt = svg.getAnimations({ subtree: true }).filter(a => a.animationName?.startsWith('ride'));
+      const t0 = performance.now();
+      cancelAnimationFrame(calm);
+      (function slow(t) { // from 5x, easing back to normal speed
+        const p = Math.min(1, Math.max(0, (t - t0) / 2600));
+        belt.forEach(a => a.updatePlaybackRate(1 + 4 * (1 - p) ** 2));
+        if (p < 1) calm = requestAnimationFrame(slow);
+      })(t0);
+    });
     new IntersectionObserver(([e]) => svg.classList.toggle('paused', !e.isIntersecting)).observe(svg);
   }
 
