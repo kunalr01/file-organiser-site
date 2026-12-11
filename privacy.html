@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="legal.css">
+<script src="analytics.js"></script>
 </head>
 <body>
 <header>
@@ -23,36 +24,42 @@
 </header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="date">Last updated <time datetime="2026-12-09">9 December 2026</time></p>
-<p class="short">The app can't connect to the internet, so it sends us nothing about you or your files. We only get personal information if you buy the app or email us.</p>
+<p class="date">Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+<p class="short">The app sends us nothing about you or your files, and goes online only to update. We only get personal information if you buy the app, email us, or visit this website, which uses analytics cookies only if you accept them.</p>
 <p>This policy covers the Dio Mac app and this website. Kunal Rajelli is responsible for both.</p>
 <h2>The app</h2>
-<p>The app has no account, no analytics and no tracking. Everything it does happens on your Mac:</p>
+<p>The app has no account, no analytics and no tracking. Everything it does with your files happens on your Mac:</p>
 <ul><li><b>Folders:</b> it can only see folders you choose, and you can remove them in Settings.</li>
 <li><b>File details:</b> it looks at things like a file's name, type, dates and the website it came from to decide where it goes. It also checks file contents to spot exact copies.</li>
 <li><b>Reading documents:</b> if you turn this on for a folder, it reads PDFs and scans on your Mac to suggest names. The text isn't saved, but details from it may appear in a file's new name.</li>
 <li><b>Chrome:</b> if you turn on Chrome profile folders, it reads where downloads were saved and your profiles' names. It changes nothing in Chrome.</li>
 <li><b>History:</b> it keeps an encrypted record of what it changed, so you can undo it. Entries are kept for 90 days, and the key is in your Mac's Keychain.</li></ul>
 <p>You can check the app's permissions yourself by running <code>codesign -d --entitlements - "/Applications/Dio.app"</code> in Terminal.</p>
+<h2>Updates</h2>
+<p>When you choose Check for Updates, or on a schedule if you turn on automatic checks, a separate helper downloads a list of versions from getdio.app, and the new version if you install it. Automatic checks are off unless you turn them on. The request says it comes from Dio, and carries no ID, system details or information about your files. As with any web request, our web host receives your IP address and standard browser-style details such as your language.</p>
 <h2>When you buy</h2>
 <p><a href="https://dodopayments.com">Dodo Payments</a> sells the app for us and collects your payment details, email and billing information under <a href="https://dodopayments.com/legal/privacy-policy">its own privacy policy</a>. We never see your full card number. We can see order details, such as your name, email, country and what you paid. We use them to deliver the app, help you, handle refunds and tell you about important fixes.</p>
 <h2>When you email us</h2>
 <p>We use your email address and message to reply to you.</p>
-<h2>This website</h2>
-<p>This site sets no cookies and uses no analytics. Its fonts load from Google Fonts, so Google receives your IP address and basic browser details (see <a href="https://policies.google.com/privacy">Google's privacy policy</a>). Our web host may also keep standard logs, including IP addresses, to run the site and keep it secure.</p>
+<h2 id="website">This website</h2>
+<p>If you accept analytics cookies, we use <a href="https://datafa.st">DataFast</a> to see how people find and use this site. It records things like the pages you view, what you click, where you came from, your IP address and basic browser and device details, under <a href="https://datafa.st/privacy-policy">its own privacy policy</a>. It sets these cookies:</p>
+<ul><li><code>datafast_visitor_id</code>, <code>datafast_visitor_first_seen_at</code> and <code>datafast_visitor_session_count</code> recognise a returning browser, and last up to a year.</li>
+<li><code>datafast_session_id</code> groups one visit, and ends after 30 minutes without activity.</li></ul>
+<p>If you decline, DataFast isn't loaded. Your choice is saved in your browser, and you can change it with <b>Cookie settings</b> at the bottom of any page.</p>
+<p>Its fonts load from Google Fonts, so Google receives your IP address and basic browser details (see <a href="https://policies.google.com/privacy">Google's privacy policy</a>). Our web host may also keep standard logs, including IP addresses, to run the site and keep it secure.</p>
 <h2>Sharing and keeping information</h2>
-<p>We don't sell your information or use it for ads. It's shared only with the services that help us sell the app, host the site and handle email, or when the law requires it. These services may process it outside your country.</p>
+<p>We don't sell your information or use it for ads. It's shared only with the services that help us sell the app, host and measure the site and handle email, or when the law requires it. These services may process it outside your country.</p>
 <p>We keep order records as long as tax and accounting law requires, and support emails only as long as we need them to help you.</p>
 <h2>Your choices</h2>
 <p>You can ask to see, correct or delete the information we hold about you, or object to how we use it. Email <a href="mailto:support@getdio.app">support@getdio.app</a>. We may need to keep some records by law. Depending on where you live, you can also complain to your data protection authority.</p>
-<p>If you're in the EU or UK, we use order details to fulfil your purchase and meet legal duties, and use support emails and site logs because we have a legitimate interest in helping customers and keeping the site secure.</p>
+<p>If you're in the EU or UK, we use order details to fulfil your purchase and meet legal duties, and use support emails and site logs because we have a legitimate interest in helping customers and keeping the site secure. We use analytics cookies only with your consent, which you can withdraw at any time.</p>
 <h2>Changes</h2>
 <p>If this policy changes, we'll post the new version here with a new date.</p>
 </main>
 <footer>
   <div class="wrap">
     <span>Dio · Made by Kunal Rajelli</span>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html" aria-current="page">Privacy</a><a href="refunds.html">Refunds</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html" aria-current="page">Privacy</a><a href="refunds.html">Refunds</a><button type="button" class="cookie-settings">Cookie settings</button></nav>
   </div>
 </footer>
 </body>

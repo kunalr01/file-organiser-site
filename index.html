@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dio: files that sort themselves, on your Mac</title>
-<meta name="description" content="Dio tidies your Downloads, Desktop or any folder you choose. Downloads from each Chrome profile go into their own folder. Scans get clear names. You can undo any move, and it never uses the internet. For Macs with M1 or newer, on macOS 15 or later.">
+<meta name="description" content="Dio tidies your Downloads, Desktop or any folder you choose. Downloads from each Chrome profile go into their own folder. Scans get clear names. You can undo any move, and it goes online only to update. For Macs with M1 or newer, on macOS 15 or later.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Change these four addresses when the site gets its own domain. -->
@@ -14,25 +14,14 @@
 <meta name="twitter:image" content="https://getdio.app/share.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dio: files that sort themselves">
-<meta property="og:description" content="Tidies your Downloads, Desktop or any folder you choose. Each Chrome profile gets its own folder. You can undo any move, and it never uses the internet.">
+<meta property="og:description" content="Tidies your Downloads, Desktop or any folder you choose. Each Chrome profile gets its own folder. You can undo any move, and it goes online only to update.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#F4F6F8">
 <link rel="stylesheet" href="home.css">
-<!-- Analytics: uncomment once the page is on its own domain. Plausible is cookieless, so no consent banner is needed.
-<script defer data-domain="getdio.app" src="https://plausible.io/js/script.js"></script> -->
-<script>
-/* Page events (demo used, search used, CTA and checkout clicks, pricing seen) for Plausible once it's switched on above. */
-(() => {
-  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
-  window.track = (name, props = {}) => {
-    try { window.plausible(name, { props }); } catch {}
-    (window.dataLayer = window.dataLayer || []).push({ event: name, ...props });
-  };
-})();
-</script>
+<script src="analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -79,7 +68,7 @@
 
 <div class="rails"><div class="band cols facts4">
   <div><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><b>A folder for each Chrome profile</b><span>Work downloads go to Work, Freelance to Freelance.</span></div>
-  <div><svg class="ic" aria-hidden="true"><use href="#i-offline"/></svg><b>Your files stay private</b><span>Dio can't go online, so nothing leaves your Mac. You can check.</span></div>
+  <div><svg class="ic" aria-hidden="true"><use href="#i-offline"/></svg><b>Your files stay private</b><span>Dio sends nothing about your files. It goes online only to update.</span></div>
   <div><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><b>Undo anything</b><span>One file, or everything it moved since last week.</span></div>
   <div><svg class="ic" aria-hidden="true"><use href="#i-forever"/></svg><b>Pay once, use forever</b><span>$10. No subscription, ever.</span></div>
 </div><div class="band"></div></div>
@@ -143,17 +132,19 @@
 </div>
 
 <section class="privacy night" id="privacy" aria-labelledby="priv-h"><div>
-  <div class="inner"><div><h2 id="priv-h">Built around <em>privacy</em></h2><p class="sub">Lots of apps promise your files stay on your Mac. Dio is built without permission to use the internet, and macOS enforces it. Paste one command into Terminal to see everything it's allowed to do.</p></div>
+  <div class="inner"><div><h2 id="priv-h">Built around <em>privacy</em></h2><p class="sub">Lots of apps promise your files stay on your Mac. The part of Dio that handles your files has no permission to use the internet. A separate helper fetches updates, and it can't see your files. Paste one command into Terminal to check.</p></div>
   <div class="term"><div class="term-bar">Terminal<button class="soft" type="button" id="copy">Copy command</button></div>
 <pre tabindex="0" aria-label="Terminal output">$ <b id="cmd">codesign -d --entitlements - "/Applications/Dio.app"</b>
 
 com.apple.security.app-sandbox                     <span class="v">true</span>
 com.apple.security.files.user-selected.read-write  <span class="v">true</span>
 com.apple.security.files.bookmarks.app-scope       <span class="v">true</span>
+com.apple.security.temporary-exception
+  .mach-lookup.global-name   (to install updates)
 
 # That's the whole list.
 # No network access. No Full Disk Access.</pre></div></div>
-  <div class="cols"><div><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h3>Only the folders you pick</h3><p>It never asks to see your whole Mac.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3>History locked on your Mac</h3><p>The record of what moved is encrypted, and only your Mac holds the key.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-unseen"/></svg><h3>No tracking, no account</h3><p>No analytics, no sign-in, no server. A new version can't ship if internet access ever creeps in.</p></div></div>
+  <div class="cols"><div><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h3>Only the folders you pick</h3><p>It never asks to see your whole Mac.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3>History locked on your Mac</h3><p>The record of what moved is encrypted, and only your Mac holds the key.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-unseen"/></svg><h3>No tracking, no account</h3><p>No analytics, no sign-in, no server. A new version can't ship if the app itself ever gets internet access.</p></div></div>
 </div></section>
 
 <div class="rails">
@@ -165,7 +156,7 @@ com.apple.security.files.bookmarks.app-scope       <span class="v">true</span>
 <section class="band" aria-labelledby="faq-h"><div class="inner faq-wrap"><h2 id="faq-h">Before <em>you buy</em></h2><div class="faq">
         <details><summary>What if it puts a file somewhere I don't want?</summary><p>Undo it in one click, or press ⌥⌘Z. Then change the rule, or switch to Ask Me First so that kind of file waits for you. With Ask Me First, nothing moves until you click Tidy Up.</p></details>
         <details><summary>Can it delete my files?</summary><p>No. It only moves, renames and tags files. It never replaces a file: if a name is taken, the new one gets “(2)” added. Exact duplicates are pointed out and left where they are.</p></details>
-        <details><summary>How do I know it really can't use the internet?</summary><p>Paste <code>codesign -d --entitlements - "/Applications/Dio.app"</code> into Terminal. You'll see everything the app is allowed to do, and internet access isn't on the list. Without it, macOS won't let the app go online. You can also watch it with Little Snitch, LuLu or Activity Monitor.</p></details>
+        <details><summary>How do I know it isn't sending my files anywhere?</summary><p>Paste <code>codesign -d --entitlements - "/Applications/Dio.app"</code> into Terminal. You'll see everything the app is allowed to do, and internet access isn't on the list. Updates are fetched by a separate helper, only when you check or if you turn on automatic checks. To watch it, use Little Snitch or LuLu.</p></details>
         <details><summary>Does it read my Chrome history?</summary><p>Only if you turn on Chrome profile folders, and then only two things: which profile each file was downloaded in, and the profiles' names. It can look but never change anything in Chrome, and you can take its access back any time. You can skip this step entirely.</p></details>
         <details><summary>What about files I download in Safari?</summary><p>They're sorted by what they are and which website they came from, so a statement from a bank site it knows still goes to Finance. Profile folders need Chrome, so downloads from Safari or Mail don't go to a profile's folder.</p></details>
         <details><summary>Does it work on my Mac?</summary><p>It needs a Mac with an M1 chip or newer, on macOS 15 (Sequoia) or later. To check, open the Apple menu and choose About This Mac: next to Chip it should say M1, M2, M3 or newer. It doesn't run on Intel Macs.</p></details>
@@ -179,7 +170,7 @@ com.apple.security.files.bookmarks.app-scope       <span class="v">true</span>
   <svg class="tab" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M150 400V50a50 50 0 0 1 50-50H460c90 0 78 62 170 62h560a50 50 0 0 1 50 50v288z" fill="#157E5A"/><path d="M72 400V168a54 54 0 0 1 54-54H430c100 0 86 70 190 70h660a54 54 0 0 1 54 54v162z" fill="#22C08A"/><path d="M0 400V296a58 58 0 0 1 58-58H400c110 0 94 78 206 78h776a58 58 0 0 1 58 58v26z" fill="#0A0D16"/></svg>
   <div class="end-in">
     <section aria-labelledby="final-h"><h2 id="final-h">A tidy Mac, <em>starting today</em></h2><p class="sub">$10 once. Your files never leave your Mac, and you can check.</p><div class="row"><a class="btn" href="#buy" data-cta="final" data-checkout>Get Early Access <span>$10 once</span></a></div></section>
-    <footer class="foot"><span class="foot-brand"><img src="dio-mark-on-dark.svg" width="24" height="24" alt="">Dio, for Macs with M1 or newer, on macOS 15 or later</span><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a></nav></footer>
+    <footer class="foot"><span class="foot-brand"><img src="dio-mark-on-dark.svg" width="24" height="24" alt="">Dio, for Macs with M1 or newer, on macOS 15 or later</span><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refunds</a><button type="button" class="cookie-settings">Cookie settings</button></nav></footer>
   </div>
 </div>
 <script src="iso.js"></script><script src="home.js"></script>

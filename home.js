@@ -12,7 +12,7 @@
     onTidy: n => { say(n); toast.classList.add('show'); }
   });
   if (reduce) toast.remove();
-  $('#again')?.addEventListener('click', () => { toast.classList.remove('show'); track('Demo used', { action: 'mess' }); field.mess(); }); }
+  $('#again')?.addEventListener('click', () => { toast.classList.remove('show'); track('demo_used', { action: 'mess' }); field.mess(); }); }
 
   // ---- pull apart ----
   if ($('#pull')) {
@@ -30,7 +30,7 @@
     let held = false;
     const set = v => { pull.style.setProperty('--x', v); wipe.value = v; wipe.setAttribute('aria-valuetext', `${100 - Math.round(v)}% tidied`); };
     wipe.step = .1;
-    wipe.addEventListener('input', () => { if (!held) track('Demo used', { action: 'wipe' }); held = true; set(+wipe.value); });
+    wipe.addEventListener('input', () => { if (!held) track('demo_used', { action: 'wipe' }); held = true; set(+wipe.value); });
     wipe.addEventListener('pointerdown', () => { held = true; });
     const rest = innerWidth <= 980 ? 18 : 34;
     if (reduce) set(rest); else {
@@ -164,7 +164,7 @@
         </li>`).join('')
         : `<li class="nohit">No tidied files match${q.value.trim() ? ` “${esc(q.value.trim())}”` : ''} with this filter.<br><button type="button" class="soft" id="clear">Clear search and filter</button></li>`;
     }
-    function touch() { if (!used) { used = true; track('Search used'); } }
+    function touch() { if (!used) { used = true; track('search_used'); } }
     q.addEventListener('input', () => { touch(); render(); });
     show.addEventListener('change', () => { touch(); render(); });
     chipsEl.addEventListener('click', e => {
@@ -200,10 +200,10 @@
     setTimeout(() => e.target.textContent = 'Copy command', 1800);
   });
 
-  // ---- A/B events. Goal: "Checkout clicked" (buttons that will open checkout). ----
+  // ---- A/B events. Goal: "checkout_clicked" (buttons that will open checkout). ----
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () =>
-    track(a.hasAttribute('data-checkout') ? 'Checkout clicked' : 'CTA clicked', { place: a.dataset.cta })));
-  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); track('Pricing seen'); } }, {threshold:.3});
+    track(a.hasAttribute('data-checkout') ? 'checkout_clicked' : 'cta_clicked', { place: a.dataset.cta })));
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); track('pricing_seen'); } }, {threshold:.3});
   seen.observe(document.querySelector('#pricing'));
 
 
