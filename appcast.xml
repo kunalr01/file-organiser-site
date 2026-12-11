@@ -1,0 +1,20 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Dio</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Fri, 11 Dec 2026 13:00:47 +0530</pubDate>
+            <link>https://getdio.app</link>
+            <sparkle:version>25</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://downloads.getdio.app/Dio-0.1.0.dmg" length="4313152" type="application/octet-stream" sparkle:edSignature="TPFo3eMK1pehx29d+3kHIiFpxhjOczkQ2i5hk1k4e7juCtP0R1gVP6nWcy+HxnzCYDHpYoeW+M3OQ7X2JNSWBw=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: 7OtW76nBLU8uvH0cTZwaoFkFmlSDeQiPqBe+00OTS8ucUJr/iYVwjemWz/OhKyaOE/NQQmlbXaeKV1OGSjyfBQ==
+length: 1122
+-->
