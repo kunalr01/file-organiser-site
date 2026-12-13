@@ -10,7 +10,6 @@
   /* Corners follow the logo tile: about 23% of an element's height. Only people, choices and points stay round. */
   --radius-button:12px;--radius-small:8px;
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  --serif:"Newsreader",ui-serif,"New York",Georgia,serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --rail:1280px;--pad:56px;--edge:12px;
 }
@@ -27,7 +26,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* type */
 h1,h2{font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance}
-h1 em,h2 em,.serif{font:italic 400 1.08em/.95 var(--serif);letter-spacing:-.03em}
+h1 em,h2 em,.accent{font-style:normal;color:var(--text-secondary)}
 h1{font-size:clamp(46px,6.5vw,100px);line-height:.98}
 h1 em{display:block}
 h2{font-size:clamp(38px,4.5vw,64px)}
