@@ -234,7 +234,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .price>*{padding:120px var(--pad)}
 .price>*+*{border-left:1px solid var(--separator);display:flex;flex-direction:column;justify-content:center}
 .amount{display:flex;align-items:baseline;gap:20px;font:500 clamp(110px,15vw,210px)/.85 var(--sans);letter-spacing:-.07em;margin:64px 0 8px}
-.amount em{font-size:.42em}
+.amount em{font-size:.42em;letter-spacing:-.03em}
 .price .ticks{margin:0 0 36px}
 .fine{font-size:14px;color:var(--text-secondary);margin-top:16px}
 .fine.mac{display:flex;align-items:center;gap:8px}.fine.mac svg{width:18px;height:18px;flex:none}
