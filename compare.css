@@ -1,0 +1,28 @@
+/* The comparison page, on top of legal.css: a wider column for the table, which stacks on phones. */
+main{max-width:1000px}
+main>p,main>h2,main>ul,.short{max-width:720px}
+.short{max-width:none}
+header .wrap{justify-content:space-between}
+.btn{display:inline-block;font:500 15px/1 var(--body);text-decoration:none;border-radius:12px;padding:14px 20px;background:var(--ink);color:var(--paper)}
+main a.btn{color:var(--paper)}
+.btn:hover{background:#1E2536}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;font-size:15px;line-height:1.45;margin:0 0 12px}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:18px;font-weight:600}
+thead th:first-child{width:22%}
+tbody th{font-weight:500}
+td{color:var(--ink-2)}
+.us{background:#E3F6EE;color:var(--ink)}
+.sources{font-size:15px}
+.marks{font-size:14px}
+@media(max-width:720px){
+  table,tbody,tr,th,td{display:block;width:auto}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tbody th{padding:16px 16px 8px;font-size:16px}
+  tbody tr:first-child th{border-top:0}
+  td{border-top:0;padding:8px 16px}
+  td::before{content:attr(data-app);display:block;font-weight:600;font-size:13px;color:var(--ink)}
+  td:last-child{padding-bottom:16px}
+}
