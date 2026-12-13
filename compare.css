@@ -18,7 +18,6 @@ thead th:first-child{width:22%}
 tbody th{font-weight:500}
 td{color:var(--ink-2)}
 .us{background:#E3F6EE;color:var(--ink)}
-.sources{font-size:15px}
 .marks{font-size:14px}
 .sure{margin-top:20px;padding:22px 26px;background:#E3F6EE;border-radius:14px}
 .sure p{color:var(--ink);margin-bottom:16px}
