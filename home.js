@@ -50,8 +50,10 @@
     const ink = '#0E1420', rail = '#7C8798', grey = '#D9DEE6';
     const ride = (inner, from, to, t, d, cls = '') => { const a = at(...from), b = at(...to); return `<g class="ride ${cls}" style="--x0:${a[0]}px;--y0:${a[1]}px;--x1:${b[0]}px;--y1:${b[1]}px;--t:${t}s;--d:${d}s">${inner}</g>`; };
     let g = '';
-    // Things that react to the pointer: a still footprint catches it, so the part that lifts never slips out from under it.
-    const hot = (inner, foot, z) => flat(foot, z, 'fill="transparent"') + `<g class="lift">${inner}</g>`;
+    // Things that react to the pointer: only still outlines (base and top) catch it. The part that lifts ignores it,
+    // or it would move out from under the pointer, drop back and flicker.
+    const catcher = (foot, z) => flat(foot, z, 'fill="transparent"');
+    const hot = (inner, foot, z) => catcher(foot, 0) + catcher(foot, z) + `<g class="lift">${inner}</g>`;
     // A Chrome profile's badge, lying flat on a surface at height z.
     const badge = (l, c, x, y, z, r = 17) => `<g transform="${plane(x, y, z)}"><circle r="${r}" fill="${c}"/><text y="${(r * .38).toFixed(1)}" text-anchor="middle" font-family="Geist, system-ui" font-size="${(r * 1.1).toFixed(1)}" font-weight="600" fill="#fff">${l}</text></g>`;
     const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
@@ -75,6 +77,7 @@
     const slot = [at(-66, 150, 2), at(66, 150, 2), at(66, 150, 30), at(-66, 150, 30)];
     g += `<path d="M${slot.map(p => p.join(' ')).join('L')}Z" fill="${ink}"/>`;
     g += flat(box(-128, -98, 256, 196, 26), 74, `fill="#F4F6F8" stroke="${rail}"`);
+    g += [88, 186].map(z => catcher(folder(-110, -80, 220, 160, 18, 28), z)).join('');
     [['#157E5A', '#0B7A55', 88, 0], ['#22C08A', '#157E5A', 130, 5], ['#54E8B2', '#22C08A', 172, 10]].forEach(([top, side, z, hh], i) => {
       g += `<g class="hover" style="--h:${hh};--d:${-i * .35}s"><g class="lift" style="--n:${i + 1}">${solid(folder(-110, -80, 220, 160, 18, 28), z, 14, { top, side })}</g></g>`;
     });

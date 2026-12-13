@@ -158,7 +158,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .picker b{font-weight:500;font-size:15px}.picker span{font-size:13px;color:var(--text-secondary)}
 .paused .ride,.paused .hover{animation-play-state:paused}
 .line svg.iso .hit{pointer-events:auto;cursor:pointer}
-.iso .lift{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.iso .lift{pointer-events:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 @media(hover:hover){.iso .ride:hover .lift{transform:translateY(-18px)}.iso .dio:hover .lift{transform:translateY(calc(var(--n)*-16px))}}
 
 /* steps */
