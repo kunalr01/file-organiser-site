@@ -52,12 +52,13 @@
     let g = '';
     // Things that react to the pointer: a still footprint catches it, so the part that lifts never slips out from under it.
     const hot = (inner, foot, z) => flat(foot, z, 'fill="transparent"') + `<g class="lift">${inner}</g>`;
-    // A profile's badge, lying flat on a surface at height z: the same badge rides in on the file and out on its folder.
+    // A Chrome profile's badge, lying flat on a surface at height z.
     const badge = (l, c, x, y, z, r = 17) => `<g transform="${plane(x, y, z)}"><circle r="${r}" fill="${c}"/><text y="${(r * .38).toFixed(1)}" text-anchor="middle" font-family="Geist, system-ui" font-size="${(r * 1.1).toFixed(1)}" font-weight="600" fill="#fff">${l}</text></g>`;
     const strip = (x, y0, y1, w) => flat([[x - w, y0], [x + w, y0], [x + w, y1], [x - w, y1]], 0, `fill="#FFFFFF" stroke="${rail}"`);
     // out: named folders, a Chrome profile's own folder (Work, Freelance) among the file-type folders
     const named = (name, c, z) => `<g transform="${plane(0, 8, z)}"><text y="6" text-anchor="middle" font-family="Geist, system-ui" font-size="17" font-weight="600" letter-spacing="-.2" fill="#fff">${name}</text></g>`;
-    const out = [['Images', '#9B51E0'], ['Work', '#2F6BFF'], ['Documents', '#2F6BFF'], ['Freelance', '#A0703C'], ['Videos', '#E2457A'], ['Installers', '#5B5BD6']];
+    const out = [['Images', '#9B51E0'], ['Work', '#2F6BFF'], ['Documents', '#2F6BFF'], ['Freelance', '#A0703C'], ['Videos', '#E2457A'], ['Installers', '#5B5BD6'],
+      ['Audio', '#E8830C'], ['Archives', '#A0703C'], ['Design', '#0E9C9B']];
     [-130, 130].forEach((x, i) => {
       g += strip(x, -1300, 0, 58);
       for (let k = 0; k < 6; k++) {
@@ -80,12 +81,31 @@
     g += '</g>';
     // in: everyone's files, mixed, sliding into the slot
     const clip = [at(-200, 150, 8), at(200, 150, 8), at(200, 1400, 8), at(-200, 1400, 8)];
-    const P = [['W', '#2F6BFF'], ['P', '#9B51E0'], ['F', '#A0703C'], ['P', '#9B51E0'], ['W', '#2F6BFF']];
+    // a modern file card: a tinted tile with the kind's symbol, and the format on a solid label
+    const line = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const sym = {
+      text: c => line('M-11 -9H11M-11 0H11M-11 9H3', c),
+      sheet: c => line('M-12 -10H12V10H-12ZM-12 -1H12M-2 -10V10', c),
+      image: c => `<circle cx="-6" cy="-6" r="4" fill="${c}"/><path d="M-14 11L-4 -1L3 6L7 2L14 11Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`,
+      video: c => `<path d="M-7 -11L12 0L-7 11Z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`,
+      audio: c => line('M-5 8V-9L11 -12V5', c) + `<circle cx="-9" cy="8" r="5" fill="${c}"/><circle cx="7" cy="5" r="5" fill="${c}"/>`,
+      zip: c => line('M0 -13V-9M0 -4V0', c) + `<rect x="-5" y="4" width="10" height="10" rx="3" fill="${c}"/>`,
+      app: c => line('M0 -12V4M-8 -3L0 5L8 -3M-11 12H11', c),
+      design: c => `<rect x="-12" y="-12" width="11" height="11" rx="3" fill="${c}"/><circle cx="7" cy="-6.5" r="6" fill="${c}" opacity=".65"/><path d="M0 1L11 13H-11Z" fill="${c}" opacity=".85" transform="translate(0 1)"/>`
+    };
+    const art = (kind, ext, c) => `<rect x="-23" y="-35" width="46" height="42" rx="12" fill="${c}" opacity=".14"/><g transform="translate(0 -14)">${sym[kind](c)}</g>`
+      + `<rect x="-30" y="16" width="60" height="24" rx="12" fill="${c}"/><text y="33.5" text-anchor="middle" font-family="Geist, system-ui" font-size="14.5" font-weight="700" letter-spacing=".6" fill="#fff">${ext}</text>`;
+    // symbol, format, colour, and for a Chrome profile with its own folder, that profile's badge in the corner
+    const F = [['text', 'PDF', '#E5484D', 'W', '#2F6BFF'], ['image', 'JPG', '#9B51E0'], ['video', 'MOV', '#E2457A'], ['sheet', 'XLSX', '#12915A', 'F', '#A0703C'], ['app', 'DMG', '#5B5BD6'],
+      ['audio', 'MP3', '#E8830C'], ['text', 'DOCX', '#2F6BFF'], ['zip', 'ZIP', '#A0703C'], ['design', 'FIG', '#0E9C9B']];
+    const paper = box(-42, -52, 84, 104, 14);
+    const speed = 940 / 14, gap = 140, far = 80 + gap * F.length, t = (far - 80) / speed;
     g += `<clipPath id="slot"><path d="M${clip.map(p => p.join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#slot)">`;
-    P.forEach(([l, c], k) => {
-      const sheet = solid(box(-42, -52, 84, 104, 10), 0, 7, { side: grey })
-        + `<g transform="${plane(0, 0, 7)}"><rect x="-26" y="14" width="52" height="6" rx="3" fill="${grey}"/><rect x="-26" y="28" width="34" height="6" rx="3" fill="${grey}"/></g>` + badge(l, c, -10, -18, 7);
-      g += ride(hot(sheet, box(-42, -52, 84, 104, 10), 7), [0, 1020], [0, 80], 14, -k * 2.8, 'in hit');
+    F.forEach(([kind, ext, c, l, pc], k) => {
+      const sheet = solid(paper, 0, 7, { side: '#D3D9E2', stroke: '#9AA4B4' })
+        + `<g transform="${plane(0, 0, 7)}">${art(kind, ext, c)}</g>` + (l ? badge(l, pc, -38, -48, 7, 14) : '');
+      const shadow = flat(box(-34, -44, 86, 108, 16), 0, `fill="${ink}" opacity=".07"`);
+      g += ride(shadow + hot(sheet, paper, 7), [0, far], [0, 80], t.toFixed(2), (-k * t / F.length).toFixed(2), 'in hit');
     });
     g += '</g>';
     const size = () => {
