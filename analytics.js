@@ -45,9 +45,10 @@
 
   function forget() {
     const host = location.hostname;
-    for (const name of ['datafast_visitor_id', 'datafast_session_id', 'datafast_visitor_first_seen_at', 'datafast_visitor_session_count', 'li_fat_id', 'li_giant'])
+    for (const name of ['datafast_visitor_id', 'datafast_session_id', 'datafast_visitor_first_seen_at', 'datafast_visitor_session_count', 'li_fat_id', 'li_giant', '_clck', '_clsk'])
       for (const domain of ['', `; domain=.${host}`, '; domain=.getdio.app'])
         document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    if (window.clarity) location.reload();
   }
 
   function choose(value) {
