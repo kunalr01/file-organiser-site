@@ -1,4 +1,4 @@
-/* DataFast analytics and the LinkedIn Insight Tag. Neither loads or sets a cookie until the visitor accepts. */
+/* Google Tag Manager loads on every visit. DataFast and the LinkedIn Insight Tag don't load or set a cookie until the visitor accepts. */
 (() => {
   /* A new key, because a yes to the old one covered analytics only. A no still stands. */
   const KEY = 'dio_cookies';
@@ -19,6 +19,14 @@
     s.dataset.domain = 'getdio.app';
     document.head.append(s);
     loadLinkedIn();
+  }
+
+  function loadTagManager() {
+    (window.dataLayer = window.dataLayer || []).push({ 'gtm.start': Date.now(), event: 'gtm.js' }); // fires the "All Pages" trigger
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KV4J782N';
+    document.head.append(s);
   }
 
   function loadLinkedIn() {
@@ -71,6 +79,7 @@
 .cookie-settings{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}`;
   document.head.append(style);
 
+  loadTagManager(); // not behind consent
   if (choice === 'yes') load();
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.cookie-settings').forEach(b => b.addEventListener('click', ask));
