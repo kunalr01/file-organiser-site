@@ -1,8 +1,9 @@
-/* DataFast analytics. Nothing loads and no DataFast cookie is set until the visitor accepts. */
+/* DataFast analytics and the LinkedIn Insight Tag. Neither loads or sets a cookie until the visitor accepts. */
 (() => {
-  const KEY = 'dio_analytics';
+  /* A new key, because a yes to the old one covered analytics only. A no still stands. */
+  const KEY = 'dio_cookies';
   let choice = null, loaded = false, banner = null;
-  try { choice = localStorage.getItem(KEY); } catch {}
+  try { choice = localStorage.getItem(KEY) || (localStorage.getItem('dio_analytics') === 'no' ? 'no' : null); } catch {}
 
   window.datafast = window.datafast || function () { (window.datafast.q = window.datafast.q || []).push(arguments); };
   /* Events from before consent are dropped, not queued. */
@@ -17,13 +18,28 @@
     s.dataset.websiteId = 'dfid_rTCrYhkQSRSqEPaxTS4Bc';
     s.dataset.domain = 'getdio.app';
     document.head.append(s);
+    loadLinkedIn();
+  }
+
+  function loadLinkedIn() {
+    const id = '11514041';
+    (window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []).push(id);
+    window._linkedin_partner_id = id;
+    if (!window.lintrk) {
+      window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); };
+      window.lintrk.q = [];
+    }
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+    document.head.append(s);
   }
 
   function forget() {
     const host = location.hostname;
-    for (const name of ['visitor_id', 'session_id', 'visitor_first_seen_at', 'visitor_session_count'])
+    for (const name of ['datafast_visitor_id', 'datafast_session_id', 'datafast_visitor_first_seen_at', 'datafast_visitor_session_count', 'li_fat_id', 'li_giant'])
       for (const domain of ['', `; domain=.${host}`, '; domain=.getdio.app'])
-        document.cookie = `datafast_${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
   }
 
   function choose(value) {
@@ -40,7 +56,7 @@
     banner = document.createElement('section');
     banner.className = 'consent';
     banner.setAttribute('aria-label', 'Cookie choice');
-    banner.innerHTML = '<p>Can we use analytics cookies to see how people find and use this website? The Dio app has none. <a href="privacy.html#website">Details</a></p><div><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept</button></div>';
+    banner.innerHTML = '<p>Can we use cookies to see how people use this website and to measure our LinkedIn ads? The Dio app has none. <a href="privacy.html#website">Details</a></p><div><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept</button></div>';
     banner.addEventListener('click', e => { if (e.target.dataset.choice) choose(e.target.dataset.choice); });
     document.body.append(banner);
   }
