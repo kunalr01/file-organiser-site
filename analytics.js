@@ -19,6 +19,8 @@
     s.dataset.domain = 'getdio.app';
     document.head.append(s);
     loadLinkedIn();
+    /* Consent-only tags in Tag Manager, such as Clarity, fire on this event, never on "All Pages". */
+    (window.dataLayer = window.dataLayer || []).push({ event: 'cookies_accepted' });
   }
 
   function loadTagManager() {
