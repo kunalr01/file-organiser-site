@@ -226,6 +226,15 @@
   // ---- A/B events. Goal: "checkout_clicked" (buttons that will open checkout). ----
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () =>
     track(a.hasAttribute('data-checkout') ? 'checkout_clicked' : 'cta_clicked', { place: a.dataset.cta })));
+  // ---- tell Dodo Payments which visitor is buying, so DataFast can credit the sale to where they came from ----
+  // The cookie only exists after a yes to cookies. pointerdown also covers middle-click and "Open in new tab".
+  document.querySelectorAll('[data-checkout]').forEach(a => ['pointerdown', 'click'].forEach(type => a.addEventListener(type, () => {
+    const id = document.cookie.match(/(?:^|; )datafast_visitor_id=([^;]+)/)?.[1];
+    if (!id) return;
+    const url = new URL(a.href);
+    url.searchParams.set('metadata_datafast_visitor_id', decodeURIComponent(id));
+    a.href = url;
+  })));
   const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); track('pricing_seen'); } }, {threshold:.3});
   seen.observe(document.querySelector('#pricing'));
 
