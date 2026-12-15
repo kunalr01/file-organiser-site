@@ -245,4 +245,9 @@
   const tone = () => { tick = false; const y = 50; nav.classList.toggle('dark', nights.some(n => { const b = n.getBoundingClientRect(); return b.top <= y && b.bottom >= y; })); };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true });
   tone();
+
+  // ---- the download starts as normal; this thank-you card opens on top of the page ----
+  const dl = $('#dl');
+  document.querySelectorAll('a[href$="/Dio.dmg"]:not([data-nomodal])').forEach(a => a.addEventListener('click', () => { if (!dl.open) dl.showModal(); }));
+  dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('[data-close]')) dl.close(); });
 })();
