@@ -144,6 +144,21 @@ com.apple.security.temporary-exception
 
 # That's the whole list.
 # No network access. No Full Disk Access.</pre></div></div>
+  <figure class="flow" aria-labelledby="flow-c">
+    <div class="flow-row">
+      <div class="node"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><b>Folders you pick</b><span>Nothing else on your Mac</span></div>
+      <div class="wire ok" aria-hidden="true"><i></i></div>
+      <div class="node core"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Dio</b><span>Sorts, renames, undoes</span></div>
+      <div class="wire cut" aria-hidden="true"><i></i><em>✕</em></div>
+      <div class="node dim"><svg class="ic" aria-hidden="true"><use href="#i-offline"/></svg><b>The internet</b><span>No permission to connect</span></div>
+    </div>
+    <div class="flow-row upd">
+      <div class="node small"><b>Update helper</b><span>A separate process. Can't see your files.</span></div>
+      <div class="wire ok" aria-hidden="true"><i></i></div>
+      <div class="node small dim"><b>New versions only</b><span>Downloads updates, sends nothing about your files</span></div>
+    </div>
+    <figcaption id="flow-c">What leaves your Mac about your files: <b>nothing</b>.</figcaption>
+  </figure>
   <div class="cols"><div><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h3>Only the folders you pick</h3><p>It never asks to see your whole Mac.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><h3>History locked on your Mac</h3><p>The record of what moved is encrypted, and only your Mac holds the key.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-unseen"/></svg><h3>No tracking, no account</h3><p>No analytics, no sign-in, no server. A new version can't ship if the app itself ever gets internet access.</p></div></div>
 </div></section>
 
