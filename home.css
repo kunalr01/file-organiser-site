@@ -306,3 +306,24 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 @media(max-width:620px){.pf{grid-template-columns:40px minmax(0,1fr)}.arr{display:none}.to{grid-column:2}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.ride,.hover{animation-play-state:paused}}
+
+/* privacy flow */
+.flow{margin:0;padding:48px var(--pad) 40px;border-top:1px solid var(--separator)}
+.flow-row{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr);align-items:center}
+.flow-row.upd{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);max-width:62%;margin:28px 0 0 38%;transform:none}
+.flow .node{background:var(--night);border-radius:var(--radius-card);box-shadow:0 0 0 1px var(--separator);padding:22px 20px;color:var(--text)}
+.flow .node .ic{width:24px;height:24px;margin-bottom:12px;color:var(--brand)}
+.flow .node b{display:block;font-weight:500;font-size:17px;letter-spacing:-.015em}
+.flow .node span{display:block;font-size:14px;line-height:1.4;color:var(--text-secondary);margin-top:4px}
+.flow .core{box-shadow:0 0 0 1.5px var(--brand),0 0 48px -8px rgba(21,126,90,.6)}
+.flow .dim{opacity:.6}.flow .small{padding:16px 18px}.flow .small b{font-size:15px}
+.wire{position:relative;height:2px;background:var(--brand);margin:0 6px}
+.wire.cut{background:repeating-linear-gradient(90deg,var(--text-secondary) 0 6px,transparent 6px 12px)}
+.wire i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--text);animation:flow 2.4s linear infinite}
+.wire.cut i{animation:flowstop 2.4s linear infinite;background:var(--text-secondary)}
+.wire em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:13px;line-height:1;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#B3261E;color:#fff}
+@keyframes flow{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+@keyframes flowstop{0%{left:0;opacity:0}15%{opacity:1}45%{left:calc(50% - 22px);opacity:1}55%,100%{left:calc(50% - 22px);opacity:0}}
+.flow figcaption{margin-top:36px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;color:var(--text-secondary)}.flow figcaption b{color:var(--text);font-weight:500}
+@media(prefers-reduced-motion:reduce){.wire i{animation:none;display:none}}
+@media(max-width:860px){.flow-row,.flow-row.upd{grid-template-columns:1fr;max-width:none;margin-left:0}.flow-row.upd{margin-top:20px}.wire{width:2px;height:36px;margin:8px auto}.wire i{display:none}}
