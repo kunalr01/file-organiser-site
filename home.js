@@ -17,7 +17,7 @@
   // ---- pull apart ----
   if ($('#pull')) {
     const K = ['documents', 'images', 'videos', 'installers', 'archives'];
-    const F = [['Signed contract','PDF',0],['IMG_4821','HEIC',1],['GST return Nov','XLSX',0],['Payslip Nov','PDF',0],['logo-v2','PNG',1],['Zoom','PKG',3],['brand-film','MOV',2],['Q4 review','KEY',0],['Contract_v3_FINAL','DOCX',0],['photos-goa','ZIP',4],['Invoice 112','PDF',0],['Screenshot 10.32','PNG',1],['scan_0042','PDF',0],['Flight ticket','PDF',0],['Untitled 7','DOCX',0],['school-form','PDF',0],['wedding-clip','MP4',2],['Figma','DMG',3],['tax-2025','ZIP',4],['passport','JPG',1]];
+    const F = [['Signed contract','PDF',0],['IMG_4821','HEIC',1],['Tax return 2025','XLSX',0],['Receipt Nov','PDF',0],['logo-v2','PNG',1],['Zoom','PKG',3],['brand-film','MOV',2],['Q4 review','KEY',0],['Contract_v3_FINAL','DOCX',0],['photos-goa','ZIP',4],['Invoice 112','PDF',0],['Screenshot 10.32','PNG',1],['scan_0042','PDF',0],['Flight ticket','PDF',0],['Untitled 7','DOCX',0],['school-form','PDF',0],['wedding-clip','MP4',2],['Figma','DMG',3],['tax-2025','ZIP',4],['passport','JPG',1]];
     let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     const cols = innerWidth < 620 ? 4 : 13, rows = innerWidth < 620 ? 6 : 6;
     let h = '', n = 0;
@@ -145,10 +145,10 @@
     const C = {Finance:'var(--folder-leaf)', Documents:'var(--kind-documents)', Images:'var(--kind-images)', Installers:'var(--kind-installers)', Screenshots:'var(--kind-installers)', Work:'var(--kind-documents)', Freelance:'var(--kind-archives)'};
     const rows = [
       {name:'statement_83721.pdf', folder:'Finance', tags:['Finance'], back:false},
-      {name:'2026-11-29 Airtel Invoice.pdf', was:'scan_0042.pdf', folder:'Documents', tags:['Red'], back:false},
+      {name:'2026-11-29 Electric Bill.pdf', was:'scan_0042.pdf', folder:'Documents', tags:['Red'], back:false},
       {name:'Signed contract.pdf', folder:'Work › Documents', tags:[], back:false},
-      {name:'GST return Nov.xlsx', folder:'Freelance › Documents', tags:[], back:false},
-      {name:'Payslip Nov.pdf', folder:'Finance', tags:['Finance'], back:false},
+      {name:'Tax return 2025.xlsx', folder:'Freelance › Documents', tags:[], back:false},
+      {name:'Receipt Nov.pdf', folder:'Finance', tags:['Finance'], back:false},
       {name:'Flight ticket.pdf', folder:'Documents', tags:[], back:true},
       {name:'IMG_4821.HEIC', folder:'Images', tags:[], back:false},
       {name:'Zoom.pkg', folder:'Installers', tags:[], back:false},
@@ -257,7 +257,7 @@
     const D = { Work: ['documents', '#doc'], Freelance: ['archives', '#doc'], Screenshots: ['images', '#photo'], WhatsApp: ['images', '#photo'], Documents: ['documents', '#doc'], Installers: ['installers', '#box'] };
     fol.innerHTML = Object.entries(D).map(([n, [k, i]]) => `<div class="hws-f" data-n="${n}" style="--k:var(--kind-${k})"><span class="badge"><svg><use href="${i}"/></svg></span><b>${n}</b><strong>0</strong></div>`).join('');
     const W = 'var(--kind-documents)', Fr = 'var(--kind-archives)', A = 'var(--kind-images)', O = 'var(--control-border)';
-    const F = [['Signed contract.pdf', W, 'Work'], ['Brief v3.docx', W, 'Work'], ['GST return Nov.xlsx', Fr, 'Freelance'], ['Invoice 112.pdf', Fr, 'Freelance'], ['logo-v2.png', Fr, 'Freelance'], ['Q4 invoice.pdf', W, 'Work'],
+    const F = [['Signed contract.pdf', W, 'Work'], ['Brief v3.docx', W, 'Work'], ['Tax return 2025.xlsx', Fr, 'Freelance'], ['Invoice 112.pdf', Fr, 'Freelance'], ['logo-v2.png', Fr, 'Freelance'], ['Q4 invoice.pdf', W, 'Work'],
       ['Screenshot 10.32.png', A, 'Screenshots'], ['Screenshot 11.05.png', A, 'Screenshots'], ['WhatsApp Image.png', A, 'WhatsApp'], ['WhatsApp Audio.opus', A, 'WhatsApp'], ['Q4 review.pdf', A, 'Documents'],
       ['scan_0042.pdf', O, 'Documents'], ['Zoom.pkg', O, 'Installers'], ['Figma.dmg', O, 'Installers'], ['tax-2025.zip', O, 'Documents'], ['Flight ticket.pdf', O, 'Documents']];
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
