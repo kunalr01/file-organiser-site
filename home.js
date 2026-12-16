@@ -250,4 +250,66 @@
   const dl = $('#dl');
   document.querySelectorAll('a[href$="/Dio.dmg"]:not([data-nomodal])').forEach(a => a.addEventListener('click', () => { if (!dl.open) dl.showModal(); }));
   dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('[data-close]')) dl.close(); });
+
+  // ---- how it works: scroll drives the scene (0 scattered, .5 inside Dio, 1 in folders) ----
+  if ($('#hws')) {
+    const sec = $('#hws'), stage = $('#hws-stage'), scat = $('#hws-scatter'), dio = $('#hws-dio'), fol = $('#hws-folders');
+    const D = { Work: ['documents', '#doc'], Freelance: ['archives', '#doc'], Screenshots: ['images', '#photo'], WhatsApp: ['images', '#photo'], Documents: ['documents', '#doc'], Installers: ['installers', '#box'] };
+    fol.innerHTML = Object.entries(D).map(([n, [k, i]]) => `<div class="hws-f" data-n="${n}" style="--k:var(--kind-${k})"><span class="badge"><svg><use href="${i}"/></svg></span><b>${n}</b><strong>0</strong></div>`).join('');
+    const W = 'var(--kind-documents)', Fr = 'var(--kind-archives)', A = 'var(--kind-images)', O = 'var(--control-border)';
+    const F = [['Signed contract.pdf', W, 'Work'], ['Brief v3.docx', W, 'Work'], ['GST return Nov.xlsx', Fr, 'Freelance'], ['Invoice 112.pdf', Fr, 'Freelance'], ['logo-v2.png', Fr, 'Freelance'], ['Q4 invoice.pdf', W, 'Work'],
+      ['Screenshot 10.32.png', A, 'Screenshots'], ['Screenshot 11.05.png', A, 'Screenshots'], ['WhatsApp Image.png', A, 'WhatsApp'], ['WhatsApp Audio.opus', A, 'WhatsApp'], ['Q4 review.pdf', A, 'Documents'],
+      ['scan_0042.pdf', O, 'Documents'], ['Zoom.pkg', O, 'Installers'], ['Figma.dmg', O, 'Installers'], ['tax-2025.zip', O, 'Documents'], ['Flight ticket.pdf', O, 'Documents']];
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const files = F.map(([name, k, dest], i) => { const el = document.createElement('div'); el.className = 'hf'; el.style.setProperty('--k', k);
+      const ext = name.split('.').pop(), ic = /png|jpg/.test(ext) ? '#photo' : /pkg|dmg|zip/.test(ext) ? '#box' : /opus/.test(ext) ? '#i-music' : '#doc';
+      el.innerHTML = (k === W ? '<i class="av">W</i>' : k === Fr ? '<i class="av">F</i>' : `<i class="ico"><svg><use href="${ic}"/></svg></i>`) + name; el.setAttribute('aria-hidden', 'true'); stage.appendChild(el);
+      return { el, dest, i, st: rnd(), rot: (rnd() - .5) * 14 }; });
+    const cnt = {}; Object.keys(D).forEach(n => cnt[n] = 0);
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
+    let geo, wires = [];
+    const wsvg = $('#hws-wires'), NS = 'http://www.w3.org/2000/svg';
+    const measure = () => {
+      const s = stage.getBoundingClientRect(), c = r => ({ x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2 });
+      const sr = scat.getBoundingClientRect(), n = files.length, cols = sr.width < 520 ? 2 : 4, rows = Math.ceil(n / cols), cw = sr.width / cols, small = sr.width < 520, top = small ? 8 : 34, rh = Math.max(small ? 30 : 34, (sr.height - top) / rows);
+      geo = { dio: c(dio.getBoundingClientRect()), fol: {} };
+      fol.querySelectorAll('.hws-f').forEach(f => geo.fol[f.dataset.n] = c(f.getBoundingClientRect()));
+      // curved wires from the bottom of the Dio card to the top of each folder badge
+      wsvg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`); wsvg.textContent = ''; wires = [];
+      const dr = dio.getBoundingClientRect(), x0 = dr.left - s.left + dr.width / 2, y0 = dr.bottom - s.top;
+      let wi = 0; fol.querySelectorAll('.hws-f').forEach(f => { const b = f.querySelector('.badge').getBoundingClientRect(), x1 = b.left - s.left + b.width / 2, y1 = b.top - s.top - 3, m = (y0 + y1) / 2;
+        const d = `M${x0.toFixed(1)} ${y0.toFixed(1)} C${x0.toFixed(1)} ${m.toFixed(1)} ${x1.toFixed(1)} ${m.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        const base = document.createElementNS(NS, 'path'), hi = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
+        base.setAttribute('d', d); base.setAttribute('class', 'base'); hi.setAttribute('d', d); hi.setAttribute('class', 'hi'); dot.setAttribute('r', 3); dot.setAttribute('cx', x1); dot.setAttribute('cy', y1);
+        const mk = document.createElementNS(NS, 'mask'), mp = document.createElementNS(NS, 'path'), id = 'hwm' + (wi++);
+        mk.setAttribute('id', id); mk.setAttribute('maskUnits', 'userSpaceOnUse'); mk.setAttribute('x', 0); mk.setAttribute('y', 0); mk.setAttribute('width', s.width); mk.setAttribute('height', s.height);
+        mp.setAttribute('d', d); mp.setAttribute('stroke', '#fff'); mp.setAttribute('stroke-width', 8); mp.setAttribute('fill', 'none'); mk.append(mp); hi.setAttribute('mask', `url(#${id})`);
+        wsvg.append(mk, base, hi, dot); const len = mp.getTotalLength(); mp.style.strokeDasharray = len; wires.push({ hi: mp, dot, len }); });
+      files.forEach((f, i) => { const col = i % cols, row = (i / cols) | 0; const hw = f.el.offsetWidth / 2 + 6; f.s = { x: Math.min(sr.right - s.left - hw, Math.max(sr.left - s.left + hw, sr.left - s.left + (col + .5) * cw + (f.rot * (small ? .5 : 1.6)))), y: sr.top - s.top + top + (row + .5) * rh + (small ? 0 : (i * 37) % 11 - 5) };
+        f.rr = small ? f.rot * .3 : f.rot; f.m = { x: geo.dio.x + ((i % 3) - 1) * 8, y: geo.dio.y + ((i % 4) - 1.5) * 8 }; });
+    };
+    const steps = [...document.querySelectorAll('.hws-steps li')], folEls = [...fol.children];
+    const draw = p => {
+      if (!geo) measure();
+      const counts = {}; Object.keys(D).forEach(n => counts[n] = 0);
+      files.forEach(f => {
+        const intro = ease(clamp(p / .12 - f.st * .6)), c = ease(clamp((p - .30 - f.st * .14) / .16)), o = ease(clamp((p - .66 - f.st * .16) / .16)), e = geo.fol[f.dest];
+        let x, y, s, op, r;
+        if (o > 0) { x = f.m.x + (e.x - f.m.x) * o; y = f.m.y + (e.y - f.m.y) * o; s = .5 + .5 * Math.min(1, o * 1.4); op = o < .9 ? clamp(o * 3) : (1 - (o - .9) * 10); r = 0; if (o >= .999) counts[f.dest]++; }
+        else { x = f.s.x + (f.m.x - f.s.x) * c; y = f.s.y + (f.m.y - f.s.y) * c; s = 1 - .65 * c; op = intro * (1 - c * c); r = f.rr * (1 - c); }
+        f.el.style.opacity = op.toFixed(3); f.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${r.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+      });
+      folEls.forEach(el => { const n = el.dataset.n, v = counts[n], t = el.lastElementChild; if (+t.textContent !== v) { t.textContent = v; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); } });
+      const rv = ease(clamp(p / .14)).toFixed(3); dio.style.opacity = rv; fol.style.opacity = rv; wsvg.style.opacity = rv;
+      const wp = ease(clamp((p - .6) / .32)); wires.forEach(w => { w.hi.style.strokeDashoffset = (w.len * (1 - wp)).toFixed(1); w.dot.style.opacity = wp > .98 ? 1 : 0; });
+      dio.style.setProperty('--g', (Math.sin(clamp((p - .28) / .45) * Math.PI)).toFixed(3));
+      scat.querySelector('.hws-legend').style.opacity = clamp(1 - (p - .08) / .12);
+      $('#hws-done').style.opacity = clamp((p - .93) / .06);
+      const s = p < .3 ? 0 : p < .64 ? 1 : 2; steps.forEach((li, i) => li.classList.toggle('on', i === s));
+    };
+    const onScroll = () => { const r = sec.getBoundingClientRect(); draw(clamp(-r.top / Math.max(1, r.height - innerHeight + 132) / .9)); };
+    if (reduce) { sec.classList.add('hws-static'); const go = () => { measure(); draw(1); }; go(); addEventListener('resize', go); }
+    else { let raf = 0; const tick = () => { raf = 0; onScroll(); }; const q = () => raf || (raf = requestAnimationFrame(tick));
+      addEventListener('scroll', q, { passive: true }); addEventListener('resize', () => { geo = null; q(); }); document.fonts?.ready.then(() => { geo = null; q(); }); onScroll(); }
+  }
 })();
