@@ -11,7 +11,7 @@
   --radius-button:12px;--radius-small:8px;
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --rail:1280px;--pad:56px;--edge:12px;
+  --rail:1280px;--pad:56px;--edge:12px;--rb:1px;
 }
 .night{--text:#F2F5F9;--text-secondary:#A3ADBD;--separator:#2B3446;--brand:#3FD9A0;color:var(--text)}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
 /* nav: floats, so it may be glass */
-.nav{position:fixed;z-index:40;top:calc(var(--edge) + 14px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:30px;padding:7px;border-radius:18px;font-size:15px;white-space:nowrap;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(14,20,32,.08),var(--shadow-float);transition:background .3s,color .3s,box-shadow .3s}
+.nav{--nav-x:calc((100% - min(100%,var(--rail)))/2 + var(--rb) + var(--pad));position:fixed;z-index:40;top:calc(var(--edge) + 14px);left:var(--nav-x);right:var(--nav-x);display:flex;align-items:center;justify-content:space-between;gap:30px;padding:7px;border-radius:18px;font-size:15px;white-space:nowrap;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px rgba(14,20,32,.08),var(--shadow-float);transition:background .3s,color .3s,box-shadow .3s}
 .nav.dark{background:rgba(30,37,54,.6);color:#F2F5F9;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .nav a{text-decoration:none}
 /* The nav follows the logo tile: its corner is the tile's corner plus the 11px around it, and the button's is the nav's less its 7px inset. */
@@ -59,8 +59,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .nav ul a{color:var(--text-secondary);padding:8px 0}.nav ul a:hover{color:var(--text)}
 .nav.dark ul a{color:#A3ADBD}.nav.dark ul a:hover{color:#fff}
 .nav .btn{height:36px;padding:0 14px;font-size:14px;gap:8px}.nav .btn svg.apple{width:17px;height:17px}
-@media(min-width:861px){.nav{width:80%;justify-content:space-between}}
-@media(max-width:860px){.nav{left:24px;right:24px;transform:none;justify-content:space-between}.nav ul{display:none}}
+@media(max-width:860px){.nav ul{display:none}}
 
 /* hero */
 .hero{position:relative;margin:var(--edge);min-height:min(calc(100svh - 24px),980px);border-radius:var(--radius-showcase);overflow:hidden;background:radial-gradient(58% 60% at 74% 84%,rgba(21,126,90,.55),rgba(21,126,90,0) 72%),linear-gradient(var(--night),var(--night-raised));display:flex;align-items:center}
@@ -265,7 +264,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
   .line{min-height:0}.line-copy{padding-top:88px}.line svg.iso{position:static;height:auto;aspect-ratio:1/1}
 }
 @media(max-width:620px){
-  :root{--pad:22px}
+  :root{--pad:22px;--rb:0px}
   .rails{border-inline:0;margin-inline:0}.band::before,.band::after{display:none}
   .hero-copy .btn{flex:1 1 100%}.sub{font-size:18px}
   .pull-head{padding:88px 22px 40px}.pull{height:600px}
