@@ -59,7 +59,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .nav ul a{color:var(--text-secondary);padding:8px 0}.nav ul a:hover{color:var(--text)}
 .nav.dark ul a{color:#A3ADBD}.nav.dark ul a:hover{color:#fff}
 .nav .btn{height:36px;padding:0 14px;font-size:14px;gap:8px}.nav .btn svg.apple{width:17px;height:17px}
-@media(min-width:861px){.nav{width:90%;justify-content:space-between}}
+@media(min-width:861px){.nav{width:85%;justify-content:space-between}}
 @media(max-width:860px){.nav{left:24px;right:24px;transform:none;justify-content:space-between}.nav ul{display:none}}
 
 /* hero */
@@ -954,3 +954,51 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 }
 .tl.back{background-color:rgba(34,192,138,.08)}
 .tl.back .soft{opacity:.45;pointer-events:none}
+
+/* Crossfade between pages (Chrome, Edge, Safari 18.2+; other browsers just navigate as usual). */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.28s}
+::view-transition-old(root),::view-transition-new(root){animation-timing-function:ease}
+}
+.dl[data-step=ask] .dl-after,.dl[data-step=done] .dl-ask{display:none}
+.dl-ask{display:grid;gap:8px;padding:24px 26px 22px}
+.dl-ask label{font:500 14px/1.2 var(--sans)}
+.dl-ask input[type=email]{width:100%;box-sizing:border-box;height:50px;padding:0 14px;border:0;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--control-border);font-size:16px}
+.dl-ask input[type=email]:focus-visible,.dl-ask select:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--text)}
+.dl-ask input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #C2362B}
+.dl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.dl-err{margin:0;padding:0;min-height:0;font-size:14px;color:#C2362B}.dl-err:empty{display:none}
+.dl-ask .btn{width:100%;margin-top:12px}.dl-ask .btn[disabled]{opacity:.6;cursor:progress}
+.dl-ask .dl-why{margin:4px 0 0;padding:0 4px;text-wrap:balance;font-size:13px;line-height:1.45;color:var(--text-secondary);text-align:center}.dl-why a{color:inherit}
+.dl-ask .dl-head{padding:0 0 12px;border:0;align-items:center}.dl-ask .dl-ok{background:none}.dl-ask .dl-ok img{border-radius:12px}
+.dl-ask label{margin-top:8px}.dl-ask .dl-head+label{margin-top:4px}.dl-ask label span{font-weight:400;color:var(--text-secondary)}
+.dl-ask select{width:100%;height:50px;padding:0 40px 0 14px;appearance:none;-webkit-appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23697386' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--control-border);font-size:16px}
+
+/* download dialog: frosted glass, like the navbar */
+.dl{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.72));backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border-radius:24px;box-shadow:0 30px 80px #0a0d1666,0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.9)}
+.dl::backdrop{background:radial-gradient(circle at 50% 40%,#2F6BFF26,#0a0d1680 70%);backdrop-filter:blur(6px)}
+.dl-ask input[type=email],.dl-ask select{background-color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(14,20,32,.12),0 1px 2px rgba(14,20,32,.05)}
+.dl-ask input[type=email]:focus-visible,.dl-ask select:focus-visible{background-color:#fff;box-shadow:inset 0 0 0 1.5px var(--text)}
+.dl-ask .dl-ok{box-shadow:0 6px 16px rgba(14,20,32,.2);border-radius:14px}
+.dl-ask .btn{box-shadow:0 8px 20px rgba(14,20,32,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+.dl-x:hover{background:rgba(14,20,32,.07)}
+
+/* download dialog spacing */
+.dl-ask{gap:6px;padding:28px 28px 28px}
+.dl-ask .dl-head{padding:0 0 18px;gap:16px}
+.dl-ask .dl-head+label{margin-top:0}
+.dl-ask label{margin-top:16px;padding-left:2px}
+.dl-ask .btn{margin-top:24px;height:52px}
+.dl-ask .dl-err:empty{display:none}
+
+/* download dialog: what do you want tidied, as chips */
+.dl-use{margin:16px 0 0;padding:0;border:0;min-width:0}
+.dl-use legend{padding:0 2px;margin-bottom:10px;font:500 14px/1.2 var(--sans)}.dl-use legend span{font-weight:400;color:var(--text-secondary)}
+.dl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dl-chips label{margin:0;padding:0;position:relative}
+.dl-chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.dl-chips span{display:block;padding:9px 14px;border-radius:999px;font:400 14.5px/1.2 var(--sans);color:var(--text);background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(14,20,32,.12);transition:background .15s,color .15s,box-shadow .15s}
+.dl-chips label:hover span{background:#fff}
+.dl-chips input:checked+span{background:var(--text);color:#fff;box-shadow:none}
+.dl-chips input:focus-visible+span{box-shadow:inset 0 0 0 1.5px var(--text),0 0 0 3px rgba(14,20,32,.15)}

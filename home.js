@@ -265,10 +265,33 @@
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true });
   tone();
 
-  // ---- the download starts as normal; this thank-you card opens on top of the page ----
-  const dl = $('#dl');
-  document.querySelectorAll('a[href$="/Dio.dmg"]:not([data-nomodal])').forEach(a => a.addEventListener('click', () => { if (!dl.open) dl.showModal(); }));
+  // ---- the download asks for an email first, then starts and this thank-you card takes its place ----
+  // If the sign-up service is down, the download still starts: a broken form must not cost a download.
+  const dl = $('#dl'), form = $('#dl-form'), email = $('#dl-email'), err = $('#dl-err'), send = form.querySelector('[type=submit]');
+  const DMG = 'https://downloads.getdio.app/Dio.dmg';
+  const openDl = () => { dl.dataset.step = sessionStorage.getItem('dio-signed-up') ? 'done' : 'ask'; err.textContent = ''; email.removeAttribute('aria-invalid'); if (!dl.open) dl.showModal(); if (dl.dataset.step === 'ask') email.focus(); };
+  // Where they came from: ?utm_source=... if there is one, else the website that linked here (never getdio.app itself).
+  const cameFrom = () => { const q = new URLSearchParams(location.search).get('utm_source'); if (q) return q;
+    try { const h = new URL(document.referrer).hostname.replace(/^www\./, ''); return h && !/(^|\.)getdio\.app$/.test(h) ? h : ''; } catch { return ''; } };
+  const startDownload = () => { const a = document.createElement('a'); a.href = DMG; a.hidden = true; a.setAttribute('data-nomodal', ''); document.body.append(a); a.click(); a.remove(); };
+  document.querySelectorAll('a[href$="/Dio.dmg"]:not([data-nomodal])').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDl(); }));
+  if (location.hash === '#download') { history.replaceState(null, '', location.pathname + location.search); openDl(); }
   dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('[data-close]')) dl.close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const value = email.value.trim();
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value)) { err.textContent = 'Enter a valid email, like you@example.com'; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
+    err.textContent = ''; email.removeAttribute('aria-invalid'); send.disabled = true;
+    try {
+      const res = await fetch('https://signup.getdio.app/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: value, found: form.found.value, source: cameFrom(), website: form.website.value }) });
+      if (res.status === 400) { err.textContent = 'That email doesn\u2019t look right. Check it and try again.'; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
+      track('email_given');
+    } catch { /* offline or blocked: let the download start anyway */ }
+    finally { send.disabled = false; }
+    sessionStorage.setItem('dio-signed-up', '1');
+    dl.dataset.step = 'done';
+    startDownload();
+  });
 
   // ---- how it works: scroll drives the scene (0 scattered, .5 inside Dio, 1 in folders) ----
   if ($('#hws')) {
