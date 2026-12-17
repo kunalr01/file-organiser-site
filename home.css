@@ -58,7 +58,8 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .nav ul{display:flex;gap:26px}
 .nav ul a{color:var(--text-secondary);padding:8px 0}.nav ul a:hover{color:var(--text)}
 .nav.dark ul a{color:#A3ADBD}.nav.dark ul a:hover{color:#fff}
-.nav .btn{height:44px;padding:0 18px;font-size:15px}
+.nav .btn{height:36px;padding:0 14px;font-size:14px;gap:8px}.nav .btn svg.apple{width:17px;height:17px}
+@media(min-width:861px){.nav{width:90%;justify-content:space-between}}
 @media(max-width:860px){.nav{left:24px;right:24px;transform:none;justify-content:space-between}.nav ul{display:none}}
 
 /* hero */
@@ -103,14 +104,12 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 /* pull apart */
 .pull-head{text-align:center;padding:120px 24px 56px}
 .pull-head .sub{margin-inline:auto}
-.pull{--x:35;position:relative;margin:0 var(--edge) 12px;height:640px;border-radius:var(--radius-showcase);overflow:hidden;background:var(--surface);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.pull{--x:35;position:relative;margin:0 var(--edge) 56px;height:640px;border-radius:var(--radius-showcase);overflow:hidden;background:var(--surface);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .pull .before,.pull .after{position:absolute;inset:0}
 .pull .before{background:var(--separator);clip-path:inset(0 calc(100% - var(--x)*1%) 0 0)}
-.sheet{position:absolute;display:grid;justify-items:center;gap:8px;width:120px;margin:-50px 0 0 -60px}
-.sheet i{position:relative;width:58px;height:72px;border-radius:6px 18px 6px 6px;background:var(--surface);box-shadow:0 10px 20px -10px rgba(14,20,32,.4),0 0 0 1px rgba(14,20,32,.05);display:grid;place-items:end center;padding-bottom:9px;font:500 11px/1 var(--mono);font-style:normal}
+.sheet{position:absolute;display:grid;justify-items:center;width:58px;margin:-36px 0 0 -29px}
+.sheet i{position:relative;width:58px;height:72px;border-radius:6px 18px 6px 6px;background:var(--surface);box-shadow:0 10px 20px -10px rgba(14,20,32,.4),0 0 0 1px rgba(14,20,32,.05);display:grid;place-items:end center;padding-bottom:9px;font:600 11px/1 var(--sans);letter-spacing:.02em;font-style:normal}
 .sheet i::before{content:"";position:absolute;left:11px;top:14px;width:22px;height:5px;border-radius:3px;background:var(--k);box-shadow:0 10px 0 -1px var(--separator),0 19px 0 -1px var(--separator)}
-.sheet span{font:400 12px/1.2 var(--mono);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pull .glow{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:340px;pointer-events:none;background:radial-gradient(100% 62% at 0 50%,rgba(84,232,178,.95),rgba(84,232,178,0));-webkit-mask:radial-gradient(circle,#000 2.2px,transparent 2.8px) 0 0/10px 10px;mask:radial-gradient(circle,#000 2.2px,transparent 2.8px) 0 0/10px 10px}
 .pull .edge{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .pull .puck{position:absolute;left:calc(var(--x)*1%);top:50%;width:80px;height:80px;margin:-40px;border-radius:18px;background:var(--night);display:grid;place-items:center;pointer-events:none;box-shadow:0 10px 30px rgba(14,20,32,.3);transition:transform .2s}
 .pull .puck::before,.pull .puck::after{content:"";position:absolute;top:50%;width:8px;height:8px;border:solid var(--text);border-width:2px 0 0 2px;margin-top:-5px}
@@ -186,7 +185,7 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .note{padding:16px 22px;background:var(--ground);margin:0 8px 8px;border-radius:var(--radius-control);font-size:14px;color:var(--text-secondary)}
 
 /* search (mirrors the app's Done page) */
-.sbar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 6px 0 14px;border-radius:var(--radius-inset);box-shadow:inset 0 0 0 1px var(--control-border)}
+.sbar{display:flex;align-items:center;gap:10px;margin:12px;padding:0 6px 0 14px;border-radius:var(--radius-inset);box-shadow:inset 0 0 0 1px #CBD2DC}
 .sbar:focus-within{box-shadow:inset 0 0 0 2px var(--system-accent)}
 .sbar svg{width:16px;height:16px;flex:none;color:var(--text-secondary)}
 .sbar input{flex:1;min-width:0;border:0;outline:0;font-size:16px;padding:12px 0;background:none}
@@ -349,8 +348,8 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .pill{display:grid;grid-template-columns:40px minmax(0,1fr) 20px 196px;gap:16px;align-items:center;padding:18px 24px}
 .pill .pn b{display:block;font:500 16px/1.3 var(--sans)}.pill .pn small{display:block;margin-top:2px;font-size:14px;color:var(--text-secondary)}
 .pill .go{color:var(--text-secondary)}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.steps3>li{padding:28px;min-height:0}.steps3 .num{font-size:40px;margin-bottom:18px}.steps3 h3{font-size:20px}.steps3 p{margin-top:8px;font-size:15px;color:var(--text-secondary)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 44px}
+.steps3>li{padding:8px 0;min-height:0;background:none;box-shadow:none;border-radius:0}.steps3 .num{font-size:40px;margin-bottom:18px}.steps3 h3{font-size:20px}.steps3 p{margin-top:8px;font-size:15px;color:var(--text-secondary)}
 .steps3 .mini{padding-top:22px}
 /* setup illustrations: small copies of the app's own tiles and list */
 .ill{margin-top:auto;padding-top:26px}
@@ -679,7 +678,8 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
  .tip{display:block!important}.tip b{left:-70px}
 }
 @media(max-width:1180px) and (min-width:701px){.bento.wide>.bt.t-zero{justify-content:center}}
-.rails:has(>#features){padding-bottom:20px}
+.rails:has(>#features){padding-bottom:20px;border-inline:0}
+.rails:has(>#features)+.rails::before{display:none}
 .price .btn.buy{margin-top:0;background:#fff;color:var(--text);box-shadow:0 0 0 1px rgba(14,20,32,.16);background-image:none;display:flex;align-items:center;justify-content:center;gap:10px}
 .price .btn.buy:hover{box-shadow:0 0 0 1px rgba(14,20,32,.32)}
 .price .btn.buy span{color:var(--text-secondary);font-weight:500}
@@ -739,3 +739,218 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
  .price>.pc+.pc .ptop{align-self:center}
  .price>.pc+.pc{border-left:1px solid var(--separator)}
 }
+
+/* light on your Mac: three measured figures */
+.bento.wide .t-light{grid-column:1/-1;background:#E6F1F4;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:center}
+.t-light .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.t-light .stats li{background:rgba(255,255,255,.72);border-radius:20px;padding:26px 18px;box-shadow:0 18px 36px -26px rgba(14,20,32,.4)}
+.t-light .stats strong{display:block;white-space:nowrap;font:600 clamp(26px,2.9vw,44px)/1 var(--sans);letter-spacing:-.04em;color:#0F5F73}
+.t-light .stats span{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:var(--text-secondary)}
+@media(max-width:980px){.bento.wide .t-light{display:flex}.t-light .stats{margin-top:24px}}
+@media(max-width:620px){.t-light .stats{grid-template-columns:minmax(0,1fr)}}
+
+/* search tile: keep the card the same height whatever the results, and ease between searches */
+.t-find .hits{min-height:340px;transition:opacity .16s ease}
+.t-find .hits.out{opacity:0}
+.t-find .hits.in .hit{animation:hitIn .38s cubic-bezier(.2,.7,.2,1) both}
+.t-find .hits.in .hit:nth-child(2){animation-delay:.06s}.t-find .hits.in .hit:nth-child(3){animation-delay:.12s}.t-find .hits.in .hit:nth-child(4){animation-delay:.18s}
+@keyframes hitIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.t-find .panel{border-bottom-left-radius:20px}
+@media(prefers-reduced-motion:reduce){.t-find .hits.in .hit{animation:none}}
+
+/* Bento mosaic for the second feature block: Search, Smart names, Safe, Quiet, Undo, Light.
+   Each card has its own composition on desktop; tablet and phone stack picture-then-text.
+   Selectors use the full ".bento.wide.mosaic>.bt" prefix to out-rank the older ".bento.wide .t-x .demo" rules above. */
+.bento.wide.mosaic>.bt{align-self:stretch}
+.mosaic>.bt{display:flex!important;flex-direction:column;padding:0!important;overflow:hidden;min-height:0;border-radius:28px}
+.mosaic>.bt .demo{order:1;flex:1;min-height:0;overflow:hidden;padding:26px 26px 0;margin:0;max-height:none;display:flex;flex-direction:column;justify-content:flex-start;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.mosaic>.bt .demo::before{display:none}
+.mosaic>.bt .fh{order:2;margin:0;max-width:none;padding:6px 30px 28px}
+.mosaic>.bt .lab,.mosaic>.bt .try,.mosaic>.bt .fine{display:none}
+.mosaic>.bt h2{font-size:clamp(24px,2.2vw,32px);line-height:1.12;margin:0 0 8px}
+.mosaic>.bt .sub{font-size:15.5px;line-height:1.4;margin:0;max-width:34ch}
+.bento.wide.mosaic>.bt.t-find{background:#E4EFFF}
+.bento.wide.mosaic>.bt.t-names{background:#FFF3D2}
+.bento.wide.mosaic>.bt.t-quiet{background:#EFEBFF}
+.bento.wide.mosaic>.bt.t-zero{background:#0F2E26;color:#fff}
+.bento.wide.mosaic>.bt.t-light{background:#E6F1F4}
+@media(min-width:1181px){
+ .bento.wide.mosaic{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:430px 450px auto}
+ .bento.wide.mosaic .t-find{grid-column:1/8;grid-row:1}
+ .bento.wide.mosaic .t-names{grid-column:8/13;grid-row:1}
+ .bento.wide.mosaic .t-zero{grid-column:1/7;grid-row:2}
+ .bento.wide.mosaic .t-quiet{grid-column:7/13;grid-row:2}
+ .bento.wide.mosaic .t-light{grid-column:1/13;grid-row:3}
+}
+@media(min-width:701px) and (max-width:1180px){
+ .bento.wide.mosaic>.bt.t-find{grid-column:1/-1!important}
+ .bento.wide.mosaic>.bt.t-light{grid-column:auto!important}
+ .mosaic>.bt{min-height:430px}
+}
+@media(max-width:700px){.mosaic>.bt{min-height:320px}.mosaic>.bt.t-find{height:420px}}
+/* Search: just the box and the first rows, cut by the fade */
+.mosaic .t-find .demo .panel{flex:1;width:100%;min-width:0;box-sizing:border-box;margin:0;display:flex;flex-direction:column}
+.mosaic .t-find .hits{flex:1;min-height:0;overflow:hidden}
+.mosaic .t-find .fchips{display:none}
+.mosaic .t-find .hit:nth-child(n+5){display:grid}
+/* Safe by design: dark anchor */
+.mosaic .t-zero .sub{color:rgba(255,255,255,.7)}
+.mosaic .t-zero h2{color:#fff}.mosaic .t-zero h2 em{color:rgba(255,255,255,.58)}
+.mosaic .t-zero .pop{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff}
+.mosaic .t-zero .pop b,.mosaic .t-zero .pop strong,.mosaic .t-zero .pop-r strong{color:#fff}
+.mosaic .t-zero .pop small{color:rgba(255,255,255,.62)}
+.mosaic .t-zero .pop-r,.mosaic .t-zero .pop-h+.pop-r{border-top-color:rgba(255,255,255,.12);background:none}
+.mosaic .t-zero .pop-r strong{color:#7FE0B6}
+/* Light on your Mac: the figures are the illustration */
+.mosaic .t-light .stats{order:1;flex:1;margin:0;padding:26px 26px 0;display:grid;grid-template-columns:1fr;gap:10px;list-style:none;align-content:start}
+.mosaic .t-light .stats li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;background:rgba(255,255,255,.75);border-radius:16px}
+.mosaic .t-light .stats strong{font-size:clamp(24px,2.3vw,34px);white-space:nowrap;line-height:1}
+.mosaic .t-light .stats span{font-size:14px;margin:0;text-align:right}
+
+.mosaic>.bt .demo,.mosaic>.bt .demo.narrow{width:auto;max-width:none;box-sizing:border-box;margin:0}
+.mosaic>.bt .demo>*{max-width:100%;box-sizing:border-box}
+
+/* Different compositions per tile (desktop). Tablet and phone keep the stacked picture-then-text layout. */
+@media(min-width:1181px){
+ /* Search: text first, the results card rises from the bottom edge */
+ .mosaic .t-find .fh{order:1;padding:30px 30px 4px}
+ .mosaic .t-find .demo{order:2;padding:18px 26px 0}
+ /* Safe by design: split, text left and the card right */
+ .bento.wide.mosaic>.bt.t-zero{display:grid!important;grid-template-columns:5fr 6fr;align-items:center}
+ .mosaic .t-zero .fh{order:1;padding:0 0 0 34px}
+ .mosaic .t-zero .demo{order:2;padding:26px 26px 26px 0;-webkit-mask-image:none;mask-image:none;flex:none}
+ .mosaic .t-zero h2{font-size:clamp(26px,2.4vw,34px)}
+ /* Quiet by design: centred */
+ .mosaic .t-quiet .fh{text-align:center;padding:6px 30px 30px}
+ .mosaic .t-quiet .sub{margin-inline:auto}
+ .mosaic .t-quiet .demo{align-items:center}
+ .mosaic .t-quiet .demo .pop{width:min(100%,380px)}
+ /* Light: a wide strip, text left and three figures across */
+ .bento.wide.mosaic>.bt.t-light{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+ .mosaic .t-light .fh{order:1;padding:30px 20px 30px 34px}
+ .mosaic .t-light .stats{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:30px 30px 30px 0;flex:none}
+ .mosaic .t-light .stats li{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:22px 20px}
+ .mosaic .t-light .stats strong{font-size:clamp(26px,2.6vw,40px)}
+ .mosaic .t-light .stats span{text-align:left}
+}
+.mosaic>.bt .fh{flex:none}
+@media(min-width:1181px){
+ .mosaic .t-zero .fh{padding:0 8px 0 34px}
+ .mosaic .t-zero .demo{padding:26px 26px 26px 8px}
+ .mosaic .t-zero h2{font-size:clamp(24px,2.1vw,30px)}
+}
+
+/* Spacing pass: one rhythm for every card, at every width.
+   Picture area has 26px sides and a 22px gap above the text; text has 30px sides and 28px below. */
+.mosaic>.bt .demo{padding:26px 26px 22px}
+.mosaic>.bt .fh{padding:4px 30px 28px}
+/* Fixed-size pictures (safe, quiet, figures) are never clipped: the tile grows to fit them */
+.mosaic .t-zero .demo,.mosaic .t-quiet .demo,.mosaic .t-light .stats{flex:none;-webkit-mask-image:none;mask-image:none;overflow:visible}
+.mosaic .t-light .stats{padding:26px 26px 22px;margin:0}
+.mosaic>.bt{min-height:0}
+/* Search and Names are cropped on purpose; give their fade a little more room */
+.mosaic .t-find .demo,.mosaic .t-names .demo{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+@media(min-width:701px) and (max-width:1180px){
+ .bento.wide.mosaic>.bt.t-find{height:440px}
+ .bento.wide.mosaic>.bt.t-names,.bento.wide.mosaic>.bt.t-quiet{min-height:430px}
+}
+@media(max-width:700px){
+ .mosaic>.bt.t-find{height:420px}
+ .mosaic>.bt.t-names{min-height:440px}
+}
+@media(min-width:1181px){
+ .mosaic .t-find .fh{padding:30px 30px 4px}
+ .mosaic .t-find .demo{padding:18px 26px 0}
+ .mosaic .t-zero .fh{padding:0 8px 0 34px}
+ .mosaic .t-zero .demo{padding:26px 26px 26px 8px}
+ .mosaic .t-quiet .demo{padding:26px 26px 22px}
+ .mosaic .t-light .fh{padding:30px 20px 30px 34px}
+ .mosaic .t-light .stats{padding:30px 30px 30px 0}
+}
+/* Cropped pictures (Names): space must sit outside the clipped area, padding inside it is cut off */
+.mosaic .t-names .demo{margin-bottom:18px}
+@media(min-width:1181px){
+ .bento.wide.mosaic>.bt.t-zero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+ .bento.wide.mosaic>.bt.t-zero>.demo{min-width:0;padding:26px 26px 26px 8px}
+ .bento.wide.mosaic>.bt.t-zero>.demo>.pop{width:100%;min-width:0}
+ .bento.wide.mosaic>.bt.t-light{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
+
+/* Final word on spacing. The site's own rules (".bento.wide .t-x .demo") are more specific than the ones above,
+   so these use the full ".bento.wide.mosaic>.bt" prefix to win at every width. */
+.bento.wide.mosaic>.bt .demo{margin:0;padding:26px 26px 22px;min-height:0;max-height:none;position:relative}
+.bento.wide.mosaic>.bt.t-find .demo{padding-bottom:0}
+.bento.wide.mosaic>.bt.t-find .demo .panel{border-radius:20px 20px 0 0;margin:0}
+.bento.wide.mosaic>.bt.t-names .demo{padding-bottom:0;margin-bottom:18px}
+.bento.wide.mosaic>.bt.t-zero .demo,.bento.wide.mosaic>.bt.t-quiet .demo{-webkit-mask-image:none;mask-image:none;overflow:visible;flex:none}
+.bento.wide.mosaic>.bt.t-zero .demo>.pop,.bento.wide.mosaic>.bt.t-quiet .demo>.pop{margin:0}
+@media(min-width:1181px){
+ .bento.wide.mosaic>.bt.t-find .demo{padding:18px 26px 0}
+ .bento.wide.mosaic>.bt.t-zero>.demo{padding:26px 26px 26px 8px}
+}
+.bento.wide.mosaic>.bt.t-find .demo{margin-bottom:18px}
+@media(min-width:1181px){.bento.wide.mosaic>.bt.t-find .demo{margin-bottom:0}}
+/* Light tile when stacked: figures span the tile, text aligns left like the other cards */
+@media(max-width:1180px){
+ .bento.wide.mosaic>.bt.t-light{display:flex!important;text-align:left;align-items:stretch}
+ .bento.wide.mosaic>.bt.t-light .stats{width:auto;max-width:none;align-self:stretch;justify-self:stretch;margin:0}
+ .bento.wide.mosaic>.bt.t-light .fh{text-align:left;align-self:stretch}
+}
+@media(min-width:701px) and (max-width:1180px){.bento.wide.mosaic>.bt.t-light{justify-content:center}}
+
+/* Undo joins the grid (row 3 beside Light on desktop) */
+@media(min-width:1181px){
+ .bento.wide.mosaic{grid-template-rows:430px 450px 450px}
+ .bento.wide.mosaic .t-undo{grid-column:1/6;grid-row:3}
+ .bento.wide.mosaic .t-light{grid-column:6/13;grid-row:3}
+ .bento.wide.mosaic>.bt.t-light{display:flex!important;flex-direction:column;align-items:stretch}
+ .mosaic .t-light .fh{order:1;padding:30px 30px 4px}
+ .mosaic .t-light .stats{order:2;margin:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 26px 26px}
+}
+@media(min-width:701px) and (max-width:1180px){
+ /* Light becomes a wide strip under the pairs */
+ .bento.wide.mosaic>.bt.t-light{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;justify-content:normal;min-height:0}
+ .mosaic .t-light .fh{order:1;padding:30px 20px 30px 34px}
+ .mosaic .t-light .stats{order:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:30px 30px 30px 0;margin:0;flex:none}
+ .mosaic .t-light .stats li{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:22px 20px}
+ .mosaic .t-light .stats span{text-align:left}
+}
+.bento.wide.mosaic>.bt.t-undo .demo{padding-bottom:0;margin-bottom:18px}
+@media(min-width:1181px){
+ .mosaic .t-light .stats{margin:auto 0 0;padding:0 26px 26px;gap:14px}
+ .mosaic .t-light .stats li{padding:34px 24px;gap:14px}
+ .mosaic .t-light .stats strong{font-size:clamp(32px,3.3vw,48px)}
+}
+@media(min-width:701px) and (max-width:1180px){
+ .bento.wide.mosaic>.bt.t-undo{grid-column:auto!important;min-height:430px}
+}
+@media(max-width:1180px){
+ .bento.wide.mosaic>.bt.t-undo .demo{flex:none;height:330px;overflow:hidden}
+}
+
+/* Setup: no card behind it, content centred */
+.stack>.feat#how{background:none;box-shadow:none;border-radius:0}
+#how .fh{max-width:660px;margin-inline:auto;text-align:center}
+#how .fh .lab{justify-content:center}
+#how .sub{margin-inline:auto}
+#how .steps3>li{text-align:center}
+#how .steps3 .ill,#how .steps3 .mini{margin-inline:0;width:100%;text-align:left}
+/* Setup step numbers: big, bold, pale */
+#how .steps3 .num{display:block;font-size:80px;font-weight:700;line-height:1;letter-spacing:-.04em;color:#CBD5E3;margin-bottom:16px}
+
+/* Image files in the pile get a picture thumbnail instead of text lines */
+.sheet.img i::before{left:9px;top:11px;width:40px;height:32px;border-radius:5px;box-shadow:none;background:radial-gradient(circle at 76% 28%,var(--k) 0 3px,transparent 3.5px),color-mix(in srgb,var(--k) 16%,#fff)}
+.sheet.img i::after{content:"";position:absolute;left:9px;top:11px;width:40px;height:32px;border-radius:5px;background:var(--k);opacity:.85;clip-path:polygon(0 100%,0 80%,26% 52%,46% 74%,66% 44%,100% 76%,100% 100%)}
+
+/* Touch sizes: the navbar button is full size on phones and tablets, and footer links get a 44px tap area */
+@media(max-width:860px){.nav .btn{height:44px;padding:0 18px;font-size:15px;gap:10px}.nav .btn svg.apple{width:20px;height:20px}}
+@media(max-width:1040px){.foot nav{row-gap:0}.foot nav a,.foot nav button{display:inline-flex;align-items:center;min-height:44px}}
+
+/* Undo: the row eases into its "put back" state and out again */
+@media(prefers-reduced-motion:no-preference){
+ .tl{transition:background-color .45s ease}
+ .tl .what{transition:opacity .18s ease,color .35s ease}
+ .tl .soft{transition:opacity .35s ease,background-color .2s ease,box-shadow .2s ease}
+}
+.tl.back{background-color:rgba(34,192,138,.08)}
+.tl.back .soft{opacity:.45;pointer-events:none}

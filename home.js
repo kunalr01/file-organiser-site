@@ -22,8 +22,8 @@
     const cols = innerWidth < 620 ? 4 : 13, rows = innerWidth < 620 ? 6 : 6;
     let h = '', n = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const [name, ext, k] = F[(n++ * 7 + r) % F.length];
-      h += `<div class="sheet" style="--k:var(--kind-${K[k]});left:${((c + .5 + (rnd() - .5) * .9) / cols * 100).toFixed(1)}%;top:${((r + .6 + (rnd() - .5) * .8) / rows * 100).toFixed(1)}%;transform:rotate(${((rnd() - .5) * 34).toFixed(1)}deg);z-index:${rnd() * 30 | 0}"><i>${ext}</i><span>${name}.${ext.toLowerCase()}</span></div>`;
+      const [, ext, k] = F[(n++ * 7 + r) % F.length];
+      h += `<div class="sheet${k === 1 ? ' img' : ''}" style="--k:var(--kind-${K[k]});left:${((c + .5 + (rnd() - .5) * .9) / cols * 100).toFixed(1)}%;top:${((r + .6 + (rnd() - .5) * .8) / rows * 100).toFixed(1)}%;transform:rotate(${((rnd() - .5) * 34).toFixed(1)}deg);z-index:${rnd() * 30 | 0}"><i>${ext}</i></div>`;
     }
     $('#mess').innerHTML = h; $('#mess').style.cssText = 'position:absolute;inset:0;isolation:isolate';
     const pull = $('#pull'), wipe = $('#wipe');
@@ -202,7 +202,18 @@
       chipsEl.querySelectorAll('.fchip').forEach((x, i) => x.setAttribute('aria-pressed', i === 0));
       render(); q.focus();
     });
-    document.querySelectorAll('.try [data-q]').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; touch(); render(); }));
+    let swapT;
+    document.querySelectorAll('.try [data-q]').forEach(b => b.addEventListener('click', () => {
+      touch();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { q.value = b.dataset.q; render(); return; }
+      // fade the old results out, type the new search in, then let the new rows rise in one by one
+      clearTimeout(swapT); hits.classList.remove('in'); hits.classList.add('out');
+      q.value = b.dataset.q;
+      swapT = setTimeout(() => {
+        render(); hits.classList.remove('out'); void hits.offsetWidth; hits.classList.add('in');
+        swapT = setTimeout(() => hits.classList.remove('in'), 700);
+      }, 160);
+    }));
     q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; render(); } });
     render();
   }
@@ -211,8 +222,16 @@
   document.querySelectorAll('[data-row]').forEach(row => {
     const b = row.querySelector('.soft'), w = row.querySelector('.what'), orig = w.innerHTML;
     b.addEventListener('click', () => {
-      row.classList.add('back'); w.textContent = 'All put back';
-      setTimeout(() => { row.classList.remove('back'); w.innerHTML = orig; }, 2600);
+      if (row.classList.contains('back')) return;
+      const slow = !matchMedia('(prefers-reduced-motion: reduce)').matches, t = slow ? 180 : 0;
+      // text fades out, swaps while invisible, then fades back in
+      const swap = fn => { w.style.opacity = 0; setTimeout(() => { fn(); w.style.opacity = 1; }, t); };
+      row.style.minHeight = row.offsetHeight + 'px'; // the row keeps its height while its text is one line shorter
+      row.classList.add('back'); swap(() => { w.textContent = 'All put back'; });
+      setTimeout(() => {
+        row.classList.remove('back'); swap(() => { w.innerHTML = orig; });
+        setTimeout(() => { row.style.minHeight = ''; }, t + 40);
+      }, 2600);
     });
   });
 
