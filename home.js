@@ -209,10 +209,10 @@
 
   // ---- timeline undo ----
   document.querySelectorAll('[data-row]').forEach(row => {
-    const b = row.querySelector('.soft'), w = row.querySelector('.what'), orig = w.textContent;
+    const b = row.querySelector('.soft'), w = row.querySelector('.what'), orig = w.innerHTML;
     b.addEventListener('click', () => {
       row.classList.add('back'); w.textContent = 'All put back';
-      setTimeout(() => { row.classList.remove('back'); w.textContent = orig; }, 2600);
+      setTimeout(() => { row.classList.remove('back'); w.innerHTML = orig; }, 2600);
     });
   });
 
