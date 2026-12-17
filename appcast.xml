@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Dio</title>
         <item>
-            <title>0.2.1</title>
-            <pubDate>Mon, 14 Dec 2026 23:51:12 +0530</pubDate>
+            <title>0.2.2</title>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0530</pubDate>
             <link>https://getdio.app</link>
-            <sparkle:version>27</sparkle:version>
-            <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
+            <sparkle:version>32</sparkle:version>
+            <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://downloads.getdio.app/Dio-0.2.1.dmg" length="4733467" type="application/octet-stream" sparkle:edSignature="7omLvDVBDZcQfX7uYHxsHwA2YoI6HijaxnMsJuqoTa+KDbcV5KnREzli1NHtxZr5W/dS+qMVmJBawo1j6SaBDQ=="></enclosure>
+            <enclosure url="https://downloads.getdio.app/Dio-0.2.2.dmg" length="4845947" type="application/octet-stream" sparkle:edSignature="CVYHx1btr+RdImCBnzyHFtlgGBXiS0N8y+zSwoMcv5Ttah1wMHYWnjHru+AfdGS2SZY/wNJJ5mQtorr4MIkyAw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: FD5n3f25IwqO2laNwU18wy3YZXYig6+6cDgAsAarjTPHBzJKMcIMhe/Q8IEi0tC3buuQADfT1JzPq2QP7ZKSCA==
+edSignature: Adt+ruKbzC+w055eYDmzedO5KN4aok5I8o0+uY46DKMZINEeY6qLXkyqmrGxRNUHNeIBaC+ppSKotSMcaynkCQ==
 length: 1122
 -->
