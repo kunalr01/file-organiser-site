@@ -1001,3 +1001,18 @@ code{font:400 .86em var(--mono);overflow-wrap:anywhere}
 .dl-chips label:hover span{background:#fff}
 .dl-chips input:checked+span{background:var(--text);color:#fff;box-shadow:none}
 .dl-chips input:focus-visible+span{box-shadow:inset 0 0 0 1.5px var(--text),0 0 0 3px rgba(14,20,32,.15)}
+
+/* Mosaic: no dead space. Stacked tiles centre the demo and heading as one
+   group, so leftover room splits above and below instead of opening a gap between them; the Light tile centres its
+   heading and figures as one group instead of pinning them to opposite edges. */
+.bento.wide.mosaic>.bt.t-zero,.bento.wide.mosaic>.bt.t-quiet{justify-content:center}
+@media(min-width:1181px){
+ .bento.wide.mosaic>.bt.t-light{justify-content:center}
+ .mosaic .t-light .fh{padding:0 30px 24px}
+ .mosaic .t-light .stats{margin:0;padding:0 26px}
+ .mosaic .t-light .stats li{padding:40px 24px}
+}
+/* Light tile heading: centre it against the figures when they sit beside it */
+@media(min-width:701px) and (max-width:1180px){
+ .bento.wide.mosaic>.bt.t-light .fh{align-self:center;padding-block:30px}
+}
