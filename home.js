@@ -269,12 +269,15 @@
   // If the sign-up service is down, the download still starts: a broken form must not cost a download.
   const dl = $('#dl'), form = $('#dl-form'), email = $('#dl-email'), err = $('#dl-err'), send = form.querySelector('[type=submit]');
   const DMG = 'https://downloads.getdio.app/Dio.dmg';
-  const openDl = () => { dl.dataset.step = sessionStorage.getItem('dio-signed-up') ? 'done' : 'ask'; err.textContent = ''; email.removeAttribute('aria-invalid'); if (!dl.open) dl.showModal(); if (dl.dataset.step === 'ask') email.focus(); };
+  const openDl = () => { dl.dataset.step = sessionStorage.getItem('dio-signed-up') ? 'done' : 'ask'; err.textContent = ''; email.removeAttribute('aria-invalid'); if (!dl.open) dl.showModal(); if (dl.dataset.step === 'ask') email.focus(); else startDownload('reopen'); };
   // Where they came from: ?utm_source=... if there is one, else the website that linked here (never getdio.app itself).
   const cameFrom = () => { const q = new URLSearchParams(location.search).get('utm_source'); if (q) return q;
     try { const h = new URL(document.referrer).hostname.replace(/^www\./, ''); return h && !/(^|\.)getdio\.app$/.test(h) ? h : ''; } catch { return ''; } };
-  const startDownload = () => { const a = document.createElement('a'); a.href = DMG; a.hidden = true; a.setAttribute('data-nomodal', ''); document.body.append(a); a.click(); a.remove(); };
+  // Counted in DataFast as download_started, so downloads can be traced to where visitors came from.
+  // how: 'form' after the email step, 'reopen' when the card opens again in the same visit, 'again' for the Download again link.
+  const startDownload = how => { track('download_started', { how }); const a = document.createElement('a'); a.href = DMG; a.hidden = true; a.setAttribute('data-nomodal', ''); document.body.append(a); a.click(); a.remove(); };
   document.querySelectorAll('a[href$="/Dio.dmg"]:not([data-nomodal])').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDl(); }));
+  dl.querySelectorAll('a[href$="/Dio.dmg"][data-nomodal]').forEach(a => a.addEventListener('click', () => track('download_started', { how: 'again' })));
   if (location.hash === '#download') { history.replaceState(null, '', location.pathname + location.search); openDl(); }
   dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('[data-close]')) dl.close(); });
   form.addEventListener('submit', async e => {
@@ -290,7 +293,7 @@
     finally { send.disabled = false; }
     sessionStorage.setItem('dio-signed-up', '1');
     dl.dataset.step = 'done';
-    startDownload();
+    startDownload('form');
   });
 
   // ---- how it works: scroll drives the scene (0 scattered, .5 inside Dio, 1 in folders) ----
